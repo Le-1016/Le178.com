@@ -407,13 +407,15 @@ header nav a.active:focus-visible {
 }
 
 header nav a::after {
-  bottom: 4px;
-  box-shadow: none;
+  content: none;
 }
 
-header nav a:hover::after,
-header nav a:focus-visible::after {
-  width: 100%;
+header nav a:hover,
+header nav a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 .ui-skip-link {
