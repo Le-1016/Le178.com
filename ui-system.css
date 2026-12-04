@@ -56,17 +56,6 @@ header nav a {
   position: relative;
 }
 
-header nav a.active::before,
-header nav a[aria-current="page"]::before {
-  content: "";
-  width: 4px;
-  height: 4px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 10px var(--red);
-}
-
 .hero-content,
 .profile-box,
 .contact-box,
@@ -321,13 +310,6 @@ header nav a[aria-current="page"]::before {
     border-bottom-color: var(--ui-hairline-strong) !important;
   }
 
-  header nav a.active::before,
-  header nav a[aria-current="page"]::before {
-    width: 3px;
-    height: 3px;
-    margin-right: 6px;
-  }
-
   .skill-row,
   .blog-entry,
   .cert-item,
@@ -416,15 +398,22 @@ header nav {
 
 header nav a {
   padding: 0 12px;
-  border: 1px solid transparent;
 }
 
-header nav a:hover,
 header nav a:focus-visible,
-header nav a.active,
-header nav a[aria-current="page"] {
-  border-color: var(--ui-hairline);
-  background: rgba(229, 34, 34, .035);
+header nav a.active:focus-visible {
+  color: var(--red-bright) !important;
+  box-shadow: none !important;
+}
+
+header nav a::after {
+  bottom: 4px;
+  box-shadow: none;
+}
+
+header nav a:hover::after,
+header nav a:focus-visible::after {
+  width: 100%;
 }
 
 .ui-skip-link {
@@ -502,11 +491,6 @@ body > header {
 header nav a {
   font-size: .875rem;
   letter-spacing: .06em;
-}
-
-header nav a.active,
-header nav a[aria-current="page"] {
-  border-color: var(--ui-hairline-strong);
 }
 
 /* Shared page alignment */
