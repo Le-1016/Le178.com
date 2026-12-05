@@ -8,84 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260903-0615">
-  <link rel="stylesheet" href="japanese-theme.css?v=20260903-0615">
-  <style>
-    .skill-page { min-height: 100vh; padding: 150px 7vw 120px; position: relative; z-index: 2; }
-    .skill-title { margin: 0 0 16px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: clamp(48px, 7vw, 96px); font-weight: 800; letter-spacing: 0.08em; }
-    .skill-lead { max-width: 760px; margin: 0 0 90px; color: var(--white); line-height: 2; opacity: 1; }
-    .skill-artifact-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 24px 0 0;
-      min-height: 44px;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      padding: 13px 22px;
-      border: 1px solid rgba(229,34,34,.55);
-      color: var(--white);
-      background: rgba(229,34,34,.08);
-      font-family: "Noto Serif JP", serif;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: .06em;
-      transition: .25s ease;
-    }
-    .skill-artifact-button:hover {
-      color: var(--red-bright);
-      border-color: var(--red);
-      transform: translateY(-2px);
-    }
-    .skill-artifact-button:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 4px; }
-    .skill-artifact-pending { display: inline-block; margin-top: 24px; color: var(--white); font-size: 13px; }
-    .skill-list { max-width: 1180px; margin: 0 auto; }
-    .skill-row { min-height: 420px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(42px, 7vw, 110px); border-top: 1px solid rgba(229,34,34,0.12); position: relative; overflow: hidden; }
-    .skill-row:last-child { border-bottom: 1px solid rgba(229,34,34,0.12); }
-    .skill-row::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 1px; background: var(--red); opacity: 0.7; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-    .skill-row.is-visible::before { width: 100%; }
-    .skill-row.reverse .skill-visual { order: 1; }
-    .skill-row.reverse .skill-copy { order: 2; }
-    .skill-visual { display: flex; align-items: center; justify-content: center; min-height: 300px; will-change: transform; }
-    .skill-logo { width: clamp(120px, 14vw, 190px); height: clamp(120px, 14vw, 190px); object-fit: contain; filter: none; opacity: 1; }
-    .white-logo, .codex-logo { width: clamp(120px, 14vw, 190px); height: clamp(120px, 14vw, 190px); object-fit: contain; filter: brightness(0) invert(1); opacity: 0.96; }
-    .skill-wordmark { font-family: "Orbitron", sans-serif; font-size: clamp(72px, 10vw, 150px); font-weight: 800; letter-spacing: 0.04em; color: var(--red-bright); }
-    .skill-row:hover .skill-logo { transform: none; filter: none; }
-    .skill-row:hover .white-logo, .skill-row:hover .codex-logo { transform: none; filter: brightness(0) invert(1); }
-    .skill-row:hover .skill-wordmark { transform: none; color: var(--red-bright); text-shadow: none; }
-    .skill-copy { max-width: 520px; }
-    .skill-kicker { margin: 0 0 10px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: 12px; letter-spacing: 0.18em; }
-    .skill-copy h2 { margin: 0 0 20px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: clamp(28px, 3vw, 42px); letter-spacing: 0.04em; font-weight: 700; text-shadow: 0 0 10px rgba(229,34,34,0.16); }
-    .skill-copy p { margin: 0; color: var(--white); font-size: 15px; line-height: 2.05; opacity: 1; }
-    nav a.active { color: var(--red-bright); text-shadow: 0 0 10px rgba(229,34,34,0.45); }
-    header .logo { color: var(--white) !important; text-shadow: none !important; }
-    header .logo span { color: var(--red) !important; }
-    header nav a, header nav a.active { color: var(--white) !important; text-shadow: none !important; }
-    header nav a:hover, header nav a.active:hover { color: var(--red-bright) !important; }
-    .motion-ready .skill-row .skill-copy, .motion-ready .skill-row .skill-visual { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-    .motion-ready .skill-row .skill-visual { transition-delay: 0.12s; }
-    .motion-ready .skill-row.is-visible .skill-copy, .motion-ready .skill-row.is-visible .skill-visual { opacity: 1; transform: translateY(0); }
-    @media (max-width: 760px) {
-      .skill-page { padding: 130px 7vw 90px; }
-      .skill-lead { margin-bottom: 54px; }
-      .skill-artifact-button { margin: 22px 0 0; }
-      .skill-row, .skill-row.reverse { grid-template-columns: 1fr; gap: 10px; min-height: auto; padding: 54px 0 64px; }
-      .skill-row .skill-visual, .skill-row .skill-copy, .skill-row.reverse .skill-visual, .skill-row.reverse .skill-copy { order: initial; }
-      .skill-visual { min-height: 180px; justify-content: flex-start; }
-      .skill-logo, .white-logo, .codex-logo { width: 120px; height: 120px; }
-      .skill-wordmark { font-size: 72px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .skill-row::before { transition: none; width: 100%; }
-      .motion-ready .skill-row .skill-copy, .motion-ready .skill-row .skill-visual { opacity: 1; transform: none !important; transition: none; }
-    }
-  </style>
-  <link rel="stylesheet" href="responsive.css?v=20261008">
-  <link rel="stylesheet" href="ui-system.css?v=20261204-no-progress">
+  <link rel="stylesheet" href="style.css?v=20261205-redesign">
 </head>
 <body>
-  <div class="background" aria-hidden="true"><div class="grid"></div><div class="glow glow-1"></div><div class="glow glow-2"></div></div>
   <header>
     <a href="index.html" class="logo"><span>Le</span>PORTFOLIO<span>.</span></a>
     <nav>
