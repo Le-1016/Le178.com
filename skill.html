@@ -5,156 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SKILL｜Le178</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/le-icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260903-0615">
-  <link rel="stylesheet" href="japanese-theme.css?v=20260903-0615">
-  <style>
-    .skill-page { min-height: 100vh; padding: 150px 7vw 120px; position: relative; z-index: 2; }
-    .skill-title { margin: 0 0 16px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: clamp(48px, 7vw, 96px); font-weight: 800; letter-spacing: 0.08em; }
-    .skill-lead { max-width: 760px; margin: 0 0 90px; color: var(--white); line-height: 2; opacity: 1; }
-    .skill-artifact-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 24px 0 0;
-      min-height: 44px;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      padding: 13px 22px;
-      border: 1px solid rgba(229,34,34,.55);
-      color: var(--white);
-      background: rgba(229,34,34,.08);
-      font-family: "Noto Serif JP", serif;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: .06em;
-      transition: .25s ease;
-    }
-    .skill-artifact-button:hover {
-      color: var(--red-bright);
-      border-color: var(--red);
-      transform: translateY(-2px);
-    }
-    .skill-artifact-button:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 4px; }
-    .skill-artifact-pending { display: inline-block; margin-top: 24px; color: var(--white); font-size: 13px; }
-    .skill-list { max-width: 1180px; margin: 0 auto; }
-    .skill-row { min-height: 420px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(42px, 7vw, 110px); border-top: 1px solid rgba(229,34,34,0.12); position: relative; overflow: hidden; }
-    .skill-row:last-child { border-bottom: 1px solid rgba(229,34,34,0.12); }
-    .skill-row::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 1px; background: var(--red); opacity: 0.7; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-    .skill-row.is-visible::before { width: 100%; }
-    .skill-row.reverse .skill-visual { order: 1; }
-    .skill-row.reverse .skill-copy { order: 2; }
-    .skill-visual { display: flex; align-items: center; justify-content: center; min-height: 300px; will-change: transform; }
-    .skill-logo { width: clamp(120px, 14vw, 190px); height: clamp(120px, 14vw, 190px); object-fit: contain; filter: none; opacity: 1; }
-    .white-logo, .codex-logo { width: clamp(120px, 14vw, 190px); height: clamp(120px, 14vw, 190px); object-fit: contain; filter: brightness(0) invert(1); opacity: 0.96; }
-    .skill-wordmark { font-family: "Orbitron", sans-serif; font-size: clamp(72px, 10vw, 150px); font-weight: 800; letter-spacing: 0.04em; color: var(--red-bright); }
-    .skill-row:hover .skill-logo { transform: none; filter: none; }
-    .skill-row:hover .white-logo, .skill-row:hover .codex-logo { transform: none; filter: brightness(0) invert(1); }
-    .skill-row:hover .skill-wordmark { transform: none; color: var(--red-bright); text-shadow: none; }
-    .skill-copy { max-width: 520px; }
-    .skill-kicker { margin: 0 0 10px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: 12px; letter-spacing: 0.18em; }
-    .skill-copy h2 { margin: 0 0 20px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: clamp(28px, 3vw, 42px); letter-spacing: 0.04em; font-weight: 700; text-shadow: 0 0 10px rgba(229,34,34,0.16); }
-    .skill-copy p { margin: 0; color: var(--white); font-size: 15px; line-height: 2.05; opacity: 1; }
-    nav a.active { color: var(--red-bright); text-shadow: 0 0 10px rgba(229,34,34,0.45); }
-    header .logo { color: var(--white) !important; text-shadow: none !important; }
-    header .logo span { color: var(--red) !important; }
-    header nav a, header nav a.active { color: var(--white) !important; text-shadow: none !important; }
-    header nav a:hover, header nav a.active:hover { color: var(--red-bright) !important; }
-    .motion-ready .skill-row .skill-copy, .motion-ready .skill-row .skill-visual { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-    .motion-ready .skill-row .skill-visual { transition-delay: 0.12s; }
-    .motion-ready .skill-row.is-visible .skill-copy, .motion-ready .skill-row.is-visible .skill-visual { opacity: 1; transform: translateY(0); }
-    @media (max-width: 760px) {
-      .skill-page { padding: 130px 7vw 90px; }
-      .skill-lead { margin-bottom: 54px; }
-      .skill-artifact-button { margin: 22px 0 0; }
-      .skill-row, .skill-row.reverse { grid-template-columns: 1fr; gap: 10px; min-height: auto; padding: 54px 0 64px; }
-      .skill-row .skill-visual, .skill-row .skill-copy, .skill-row.reverse .skill-visual, .skill-row.reverse .skill-copy { order: initial; }
-      .skill-visual { min-height: 180px; justify-content: flex-start; }
-      .skill-logo, .white-logo, .codex-logo { width: 120px; height: 120px; }
-      .skill-wordmark { font-size: 72px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .skill-row::before { transition: none; width: 100%; }
-      .motion-ready .skill-row .skill-copy, .motion-ready .skill-row .skill-visual { opacity: 1; transform: none !important; transition: none; }
-    }
-  </style>
-  <link rel="stylesheet" href="responsive.css?v=20261008">
-  <link rel="stylesheet" href="ui-system.css?v=20261204-no-progress">
+  <link rel="stylesheet" href="style.css">
+  <script src="ui.js" defer></script>
 </head>
 <body>
-  <div class="background" aria-hidden="true"><div class="grid"></div><div class="glow glow-1"></div><div class="glow glow-2"></div></div>
-  <header>
-    <a href="index.html" class="logo"><span>Le</span>PORTFOLIO<span>.</span></a>
-    <nav>
-      <a href="skill.html" class="active">SKILL</a>
-      <a href="blog.html">BLOG</a>
-      <a href="certification.html">CERTIFICATION</a>
-      <a href="experience.html">EXPERIENCE</a>
+  <a class="ui-skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="LePORTFOLIO ホーム"><span>Le</span>PORTFOLIO<span>.</span></a>
+    <nav aria-label="メインナビゲーション">
+      <a href="index.html"><span>HOME</span></a>
+      <a href="skill.html" aria-current="page"><span>SKILL</span></a>
+      <a href="blog.html"><span>BLOG</span></a>
+      <a href="certification.html"><span>CERTIFICATION</span></a>
+      <a href="experience.html"><span>EXPERIENCE</span></a>
     </nav>
   </header>
-  <main class="skill-page">
-    <h1 class="skill-title">SKILL</h1>
-    <p class="skill-lead">現在扱っているAI・開発・データ関連の技術をまとめています。</p>
+  <main id="main-content" tabindex="-1" class="page skill-page">
+    <div class="page-intro">
+      <h1>SKILL</h1>
+      <p>現在扱っているAI・開発・データ関連の技術をまとめています。</p>
+    </div>
     <div class="skill-list">
-      <section class="skill-row"><div class="skill-copy"><p class="skill-kicker">AI / DEEP LEARNING</p><h2>PyTorch</h2><p>ニューラルネットワークの構築や画像分類など、深層学習の実装に使用しています。AI・機械学習・データ分析を中心に扱っています。</p><a class="skill-artifact-button" href="https://github.com/Le-1016/Le178.com/blob/main/notebooks/00_lab_check.ipynb" target="_blank" rel="noopener noreferrer" aria-label="PyTorchのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a></div><div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="PyTorch logo"></div></section>
-      <section class="skill-row reverse"><div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/julia/julia-original.svg" alt="Julia logo"></div><div class="skill-copy"><p class="skill-kicker">NUMERICAL COMPUTING / RESEARCH</p><h2>Julia</h2><p>数値計算や研究用途で使用しています。</p><a class="skill-artifact-button" href="https://github.com/Le-1016/Le178.com/blob/main/julia/check_db.jl" target="_blank" rel="noopener noreferrer" aria-label="JuliaのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a></div></section>
-      <section class="skill-row"><div class="skill-copy"><p class="skill-kicker">BACKEND / API</p><h2>Go</h2><p>FORESTのバックエンドAPI開発に使用しています。データベースと接続し、観測データやミッションの取得・登録、観測履歴の参照、AIアシスタントが利用するツールなどをHTTP APIとして実装しています。</p><a class="skill-artifact-button" href="https://github.com/Le-1016/forest_dcon2027/blob/main/go/cmd/api/main.go" target="_blank" rel="noopener noreferrer" aria-label="GoのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a></div><div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg" alt="Go logo"></div></section>
-      <section class="skill-row reverse"><div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" alt="Ubuntu logo"></div><div class="skill-copy"><p class="skill-kicker">SERVER / INFRASTRUCTURE</p><h2>Ubuntu CLI</h2><p>さくらインターネットのVPSをレンタルし、Ubuntu Serverを用いたLinuxサーバー環境を構築しています。SSHを利用してWindows PCからサーバーへリモート接続し、Ubuntu CLI上で整備を行っております。</p><a class="skill-artifact-button" href="https://github.com/Le-1016/forest_dcon2027/blob/main/.devcontainer/post-create.sh" target="_blank" rel="noopener noreferrer" aria-label="Ubuntu CLIのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a></div></section>
-      <section class="skill-row"><div class="skill-copy"><p class="skill-kicker">DATA VISUALIZATION</p><h2>Tableau</h2><p>データをグラフやダッシュボードとして可視化し、分析結果や傾向を分かりやすく整理・共有するために使用しています。</p><span class="skill-artifact-pending">成果物リンク準備中</span></div><div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="Tableau logo"></div></section>
-      <section class="skill-row reverse"><div class="skill-visual"><img class="white-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unrealengine/unrealengine-original.svg" alt="Unreal Engine logo"></div><div class="skill-copy"><p class="skill-kicker">SELF-STUDY / GAME ENGINE</p><h2>Unreal Engine</h2><p>KosenNIGHTの制作に使用しています。Unreal Engine 5.8上で三人称シューティングの実装、Windows向けパッケージ化、キャラクターやアニメーションの調整などに取り組んでいます。</p><a class="skill-artifact-button" href="experience.html?skill=unreal-engine" aria-label="Unreal Engineの実績を閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a></div></section>
-      <section class="skill-row"><div class="skill-copy"><p class="skill-kicker">AI CODING AGENT</p><h2>Codex</h2><p>コードの作成だけでなく、既存コードの修正・レビュー・リファクタリングまで一連の開発作業を進めるために使用しています。GitHub上のプロジェクトを実際に更新しながら、実装と検証を素早く反復するための開発支援ツールとして活用しています。</p></div><div class="skill-visual"><img class="codex-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openai.svg" alt="OpenAI logo"></div></section>
+      <article class="skill-card">
+        <div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="PyTorch logo"></div>
+        <p class="skill-kicker">AI / DEEP LEARNING</p>
+        <h2>PyTorch</h2>
+        <p>ニューラルネットワークの構築や画像分類など、深層学習の実装に使用しています。AI・機械学習・データ分析を中心に扱っています。</p>
+        <a class="skill-artifact-button" href="https://github.com/Le-1016/Le178.com/blob/main/notebooks/00_lab_check.ipynb" target="_blank" rel="noopener noreferrer" aria-label="PyTorchのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="skill-card">
+        <div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/julia/julia-original.svg" alt="Julia logo"></div>
+        <p class="skill-kicker">NUMERICAL COMPUTING / RESEARCH</p>
+        <h2>Julia</h2>
+        <p>数値計算や研究用途で使用しています。</p>
+        <a class="skill-artifact-button" href="https://github.com/Le-1016/Le178.com/blob/main/julia/check_db.jl" target="_blank" rel="noopener noreferrer" aria-label="JuliaのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="skill-card">
+        <div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg" alt="Go logo"></div>
+        <p class="skill-kicker">BACKEND / API</p>
+        <h2>Go</h2>
+        <p>FORESTのバックエンドAPI開発に使用しています。データベースと接続し、観測データやミッションの取得・登録、観測履歴の参照、AIアシスタントが利用するツールなどをHTTP APIとして実装しています。</p>
+        <a class="skill-artifact-button" href="https://github.com/Le-1016/forest_dcon2027/blob/main/go/cmd/api/main.go" target="_blank" rel="noopener noreferrer" aria-label="GoのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="skill-card">
+        <div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" alt="Ubuntu logo"></div>
+        <p class="skill-kicker">SERVER / INFRASTRUCTURE</p>
+        <h2>Ubuntu CLI</h2>
+        <p>さくらインターネットのVPSをレンタルし、Ubuntu Serverを用いたLinuxサーバー環境を構築しています。SSHを利用してWindows PCからサーバーへリモート接続し、Ubuntu CLI上で整備を行っております。</p>
+        <a class="skill-artifact-button" href="https://github.com/Le-1016/forest_dcon2027/blob/main/.devcontainer/post-create.sh" target="_blank" rel="noopener noreferrer" aria-label="Ubuntu CLIのGitHubファイルを閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="skill-card">
+        <div class="skill-visual"><img class="skill-logo" src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/tableau/default.svg" alt="Tableau logo"></div>
+        <p class="skill-kicker">DATA VISUALIZATION</p>
+        <h2>Tableau</h2>
+        <p>データをグラフやダッシュボードとして可視化し、分析結果や傾向を分かりやすく整理・共有するために使用しています。</p>
+        <span class="skill-artifact-pending">成果物リンク準備中</span>
+      </article>
+      <article class="skill-card">
+        <div class="skill-visual"><img class="white-logo" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unrealengine/unrealengine-original.svg" alt="Unreal Engine logo"></div>
+        <p class="skill-kicker">SELF-STUDY / GAME ENGINE</p>
+        <h2>Unreal Engine</h2>
+        <p>KosenNIGHTの制作に使用しています。Unreal Engine 5.8上で三人称シューティングの実装、Windows向けパッケージ化、キャラクターやアニメーションの調整などに取り組んでいます。</p>
+        <a class="skill-artifact-button" href="experience.html?skill=unreal-engine" aria-label="Unreal Engineの実績を閲覧">成果物を閲覧 <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="skill-card">
+        <div class="skill-visual"><img class="codex-logo" src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/openai.svg" alt="OpenAI logo"></div>
+        <p class="skill-kicker">AI CODING AGENT</p>
+        <h2>Codex</h2>
+        <p>コードの作成だけでなく、既存コードの修正・レビュー・リファクタリングまで一連の開発作業を進めるために使用しています。GitHub上のプロジェクトを実際に更新しながら、実装と検証を素早く反復するための開発支援ツールとして活用しています。</p>
+      </article>
     </div>
   </main>
-  <script>
-    (() => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const rows = [...document.querySelectorAll('.skill-row')];
-      if (!reduceMotion) document.documentElement.classList.add('motion-ready');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.22, rootMargin: '0px 0px -8% 0px' });
-        rows.forEach((row) => observer.observe(row));
-      } else {
-        rows.forEach((row) => row.classList.add('is-visible'));
-      }
-      if (reduceMotion) {
-        rows.forEach((row) => row.classList.add('is-visible'));
-        return;
-      }
-      let ticking = false;
-      const updateParallax = () => {
-        const viewportCenter = window.innerHeight / 2;
-        rows.forEach((row) => {
-          const visual = row.querySelector('.skill-visual');
-          if (!visual || !row.classList.contains('is-visible')) return;
-          const rect = row.getBoundingClientRect();
-          const rowCenter = rect.top + rect.height / 2;
-          const distance = (rowCenter - viewportCenter) / window.innerHeight;
-          const offset = Math.max(-10, Math.min(10, distance * -14));
-          visual.style.transform = `translateY(${offset}px)`;
-        });
-        ticking = false;
-      };
-      const onScroll = () => {
-        if (!ticking) {
-          requestAnimationFrame(updateParallax);
-          ticking = true;
-        }
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      updateParallax();
-    })();
-  </script>
-  <script src="ui.js?v=20261204-no-progress" defer></script>
 </body>
 </html>

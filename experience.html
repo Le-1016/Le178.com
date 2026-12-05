@@ -5,123 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EXPERIENCE｜Le178</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/le-icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260903-0615">
-  <link rel="stylesheet" href="japanese-theme.css?v=20260905-0622">
-  <style>
-    .experience-page { min-height: 100vh; padding: 150px 7vw 120px; position: relative; z-index: 2; }
-    .experience-title { margin: 0 0 16px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: clamp(42px, 6.5vw, 88px); font-weight: 800; letter-spacing: 0.07em; }
-    .experience-lead { max-width: 780px; margin: 0 0 16px; color: var(--white); line-height: 2; opacity: 1; }
-    .experience-filter-wrap { max-width: 1080px; margin: 24px auto 12px; display: flex; justify-content: flex-end; position: relative; }
-    .experience-filter-trigger { min-width: 150px; min-height: 44px; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; padding: 9px 14px; border: 1px solid rgba(229,34,34,.35); background: rgba(8,8,8,.92); color: var(--white); font: inherit; font-size: 13px; cursor: pointer; }
-    .experience-filter-trigger:hover, .experience-filter-trigger[aria-expanded="true"] { border-color: var(--red); color: var(--red-bright); }
-    .experience-filter-trigger:focus-visible, .experience-filter:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 3px; }
-    .experience-filter-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; width: 220px; display: none; border: 1px solid rgba(229,34,34,.35); background: rgba(6,6,6,.98); box-shadow: 0 18px 50px rgba(0,0,0,.48); }
-    .experience-filter-menu.is-open { display: grid; }
-    .experience-filter { width: 100%; min-height: 42px; padding: 10px 14px; border: 0; border-bottom: 1px solid rgba(229,34,34,.14); background: transparent; color: var(--white); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
-    .experience-filter:last-child { border-bottom: 0; }
-    .experience-filter[aria-pressed="true"], .experience-filter:hover { background: rgba(229,34,34,.12); color: var(--red-bright); }
-    .experience-count { max-width: 1080px; margin: 0 auto 16px; color: var(--white); font-size: 13px; opacity: 1; text-align: right; }
-    .experience-card[hidden] { display: none; }
-    .experience-list { max-width: 1080px; margin: 0 auto; border-top: 1px solid rgba(229,34,34,.24); }
-    section.experience-card { padding: 0; }
-
-    .experience-card { position: relative; border-bottom: 1px solid rgba(229,34,34,.24); background: transparent; overflow: hidden; }
-    .experience-card::before { content: ""; position: absolute; left: 0; bottom: -1px; width: 0; height: 1px; background: var(--red); transition: width .7s cubic-bezier(.22,1,.36,1); }
-    .experience-card:hover::before, .experience-card:focus-within::before { width: 100%; }
-
-    .experience-toggle { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 4px; border: 0; background: transparent; color: var(--white); text-align: left; cursor: pointer; font: inherit; }
-    .experience-toggle:hover .experience-card-title { color: var(--red-bright); }
-    .experience-toggle:focus-visible { outline: 1px solid var(--red-bright); outline-offset: 6px; }
-    .experience-card-title { margin: 0; color: var(--white); font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(16px,1.55vw,22px); font-weight: 600; line-height: 1.45; letter-spacing: .02em; transition: color .25s ease, transform .25s ease; }
-    .experience-toggle:hover .experience-card-title { transform: translateX(6px); }
-    .experience-arrow { flex: 0 0 auto; color: var(--red); font-family: "Orbitron", sans-serif; font-size: 18px; line-height: 1; transition: transform .25s ease; }
-    .experience-card:hover .experience-arrow { transform: translateX(5px); }
-
-    .experience-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(0,0,0,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .experience-modal.is-open { display: flex; }
-    .experience-modal-panel { position: relative; width: min(980px, 100%); max-height: min(82vh, 760px); overflow: auto; border: 1px solid rgba(229,34,34,.38); background: linear-gradient(145deg, rgba(14,14,14,.99), rgba(5,5,5,.99)); box-shadow: 0 26px 80px rgba(0,0,0,.72); padding: clamp(32px,5vw,58px); }
-    .experience-modal-panel::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--red); }
-    .modal-close { position: absolute; top: 18px; right: 20px; width: 42px; height: 42px; border: 1px solid rgba(229,34,34,.35); background: rgba(8,8,8,.9); color: var(--white); font-size: 24px; cursor: pointer; }
-    .modal-close:hover { color: var(--red-bright); border-color: var(--red); }
-    .modal-status-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 24px; }
-    .modal-status { display: inline-block; margin: 0; padding: 7px 11px; border: 1px solid rgba(229,34,34,.58); color: var(--red-bright); font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
-    .modal-status.completed { border-color: rgba(67,190,105,.72); color: #62d783; }
-    .modal-updated { color: var(--white); font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .12em; }
-    .modal-kicker { margin: 0 0 16px; color: var(--red); font-family: "Orbitron", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
-    .modal-title { margin: 0 0 26px; color: var(--white); font-family: "Noto Serif JP", serif; font-size: clamp(24px,3vw,36px); line-height: 1.55; }
-    .modal-description { margin: 0; color: var(--white); font-size: 15px; line-height: 2; opacity: 1; }
-    .modal-description + .modal-description { margin-top: 1.4em; }
-    .modal-bottom { margin-top: 36px; display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,.8fr); gap: 34px; align-items: end; }
-    .modal-skill { display: flex; align-items: center; gap: 14px; }
-    .modal-skill-logos { display: grid; gap: 8px; align-items: center; justify-items: center; }
-    .modal-skill-logo { width: 56px; height: 56px; object-fit: contain; filter: brightness(0) invert(1); }
-    .modal-skill-meta { display: grid; gap: 4px; }
-    .modal-skill-label { color: var(--white); font-family: "Orbitron", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
-    .modal-skill-name { color: var(--red-bright); font-family: "Orbitron", sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .08em; }
-    .modal-visual { min-height: 190px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(229,34,34,.16); background: linear-gradient(rgba(229,34,34,.045) 1px,transparent 1px), linear-gradient(90deg,rgba(229,34,34,.045) 1px,transparent 1px), rgba(5,5,5,.72); background-size: 28px 28px; }
-    .modal-visual span { color: var(--red); font-family: "Orbitron", sans-serif; font-size: clamp(24px,3vw,38px); font-weight: 800; letter-spacing: .12em; opacity: .72; }
-    .modal-bottom.no-visual { grid-template-columns: 1fr; }
-    .modal-project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--red-bright); font-family: "Orbitron", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
-    .modal-project-link:hover { color: var(--white); }
-    .kosennight-gallery { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
-    .kosennight-gallery figure { margin: 0; min-width: 0; }
-    .kosennight-gallery img { display: block; width: 100%; height: auto; border: 1px solid rgba(229,34,34,.25); background: #050505; }
-    .kosennight-gallery figcaption { margin-top: 8px; color: var(--white); font-size: 12px; line-height: 1.6; }
-    .repo-pending { display: inline-flex; margin-top: 24px; padding: 11px 14px; border: 1px solid rgba(229,34,34,.32); color: var(--white); font-family: "Orbitron", sans-serif; font-size: 10px; letter-spacing: .08em; text-decoration: none; }
-    #unreal-modal .modal-skill-logo { filter: brightness(0) invert(1) !important; }
-
-    .motion-ready .experience-card { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .65s cubic-bezier(.22,1,.36,1); }
-    .motion-ready .experience-card.is-visible { opacity: 1; transform: none; }
-
-    nav a.active { color: var(--red-bright); text-shadow: 0 0 10px rgba(229,34,34,.45); }
-    header .logo { color: var(--white) !important; text-shadow: none !important; }
-    header .logo span { color: var(--red) !important; }
-    header nav a, header nav a.active { color: var(--white) !important; text-shadow: none !important; }
-    header nav a:hover, header nav a.active:hover { color: var(--red-bright) !important; }
-
-    @media (max-width: 760px) {
-      .experience-page { padding: 120px 7vw 80px; }
-      .experience-lead { margin-bottom: 12px; }
-      .experience-toggle { min-height: 44px; padding: 7px 2px; gap: 10px; }
-      .experience-card-title { font-size: 15px; line-height: 1.45; }
-      .experience-arrow { font-size: 16px; }
-      .experience-modal { padding: 12px; }
-      .experience-modal-panel { max-height: 90vh; padding: 54px 20px 28px; }
-      .modal-bottom { grid-template-columns: 1fr; }
-      .modal-visual { min-height: 160px; }
-      .kosennight-gallery { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .motion-ready .experience-card { opacity: 1; transform: none; transition: none; }
-    }
-  </style>
-  <link rel="stylesheet" href="responsive.css?v=20261008">
-  <link rel="stylesheet" href="ui-system.css?v=20261204-no-progress">
+  <link rel="stylesheet" href="style.css">
+  <script src="ui.js" defer></script>
 </head>
 <body>
-  <div class="background" aria-hidden="true"><div class="grid"></div><div class="glow glow-1"></div><div class="glow glow-2"></div></div>
-  <header>
-    <a href="index.html" class="logo"><span>Le</span>PORTFOLIO<span>.</span></a>
-    <nav>
-      <a href="skill.html">SKILL</a>
-      <a href="blog.html">BLOG</a>
-      <a href="certification.html">CERTIFICATION</a>
-      <a href="experience.html" class="active">EXPERIENCE</a>
+  <a class="ui-skip-link" href="#main-content">本文へ移動</a>
+  <header class="site-header">
+    <a href="index.html" class="logo" aria-label="LePORTFOLIO ホーム"><span>Le</span>PORTFOLIO<span>.</span></a>
+    <nav aria-label="メインナビゲーション">
+      <a href="index.html"><span>HOME</span></a>
+      <a href="skill.html"><span>SKILL</span></a>
+      <a href="blog.html"><span>BLOG</span></a>
+      <a href="certification.html"><span>CERTIFICATION</span></a>
+      <a href="experience.html" aria-current="page"><span>EXPERIENCE</span></a>
     </nav>
   </header>
 
-  <main class="experience-page">
-    <h1 class="experience-title">EXPERIENCE</h1>
-    <p class="experience-lead">授業・制作・プロジェクトなどを通して取り組んでいる実践経験をまとめています。</p>
+  <main id="main-content" tabindex="-1" class="page experience-page">
+    <div class="page-intro">
+      <h1>EXPERIENCE</h1>
+      <p>授業・制作・プロジェクトなどを通して取り組んでいる実践経験をまとめています。</p>
+    </div>
 
     <div class="experience-filter-wrap">
       <button class="experience-filter-trigger" type="button" aria-expanded="false" aria-controls="experience-filter-menu">
         <span class="experience-filter-label">すべて</span><span aria-hidden="true">▼</span>
       </button>
-      <div class="experience-filter-menu" id="experience-filter-menu" role="group" aria-label="スキルで実績を絞り込む">
+      <div class="experience-filter-menu" id="experience-filter-menu" role="group" aria-label="スキルで実績を絞り込む" hidden>
         <button class="experience-filter" type="button" data-skill="all" aria-pressed="true" aria-controls="experience-list">すべて</button>
         <button class="experience-filter" type="button" data-skill="go" aria-pressed="false" aria-controls="experience-list">Go</button>
         <button class="experience-filter" type="button" data-skill="sql" aria-pressed="false" aria-controls="experience-list">SQL</button>
@@ -130,32 +40,32 @@
     </div>
     <p class="experience-count" role="status" aria-live="polite"></p>
     <div class="experience-list" id="experience-list">
-      <section class="experience-card" data-skills="go sql" data-modal="forest-modal">
-        <button class="experience-toggle" type="button" aria-haspopup="dialog">
-          <h2 class="experience-card-title">D-CON 2027向け森林保全システム「FOREST」開発</h2>
+      <section class="experience-card" data-skills="go sql" >
+        <button class="experience-toggle" type="button" aria-haspopup="dialog" aria-controls="forest-modal">
+          <span class="experience-card-title">D-CON 2027向け森林保全システム「FOREST」開発</span>
           <span class="experience-arrow" aria-hidden="true">→</span>
         </button>
       </section>
 
-      <section class="experience-card" data-skills="unreal-engine" data-modal="unreal-modal">
-        <button class="experience-toggle" type="button" aria-haspopup="dialog">
-          <h2 class="experience-card-title">KosenNIGHT｜中百舌鳥キャンパスをモチーフにした三人称シューティング</h2>
+      <section class="experience-card" data-skills="unreal-engine" >
+        <button class="experience-toggle" type="button" aria-haspopup="dialog" aria-controls="unreal-modal">
+          <span class="experience-card-title">KosenNIGHT｜中百舌鳥キャンパスをモチーフにした三人称シューティング</span>
           <span class="experience-arrow" aria-hidden="true">→</span>
         </button>
       </section>
 
-      <section class="experience-card" data-skills="python" data-modal="study-analysis-modal">
-        <button class="experience-toggle" type="button" aria-haspopup="dialog">
-          <h2 class="experience-card-title">学習記録・成績分析システム</h2>
+      <section class="experience-card" data-skills="python" >
+        <button class="experience-toggle" type="button" aria-haspopup="dialog" aria-controls="study-analysis-modal">
+          <span class="experience-card-title">学習記録・成績分析システム</span>
           <span class="experience-arrow" aria-hidden="true">→</span>
         </button>
       </section>
     </div>
   </main>
 
-  <div class="experience-modal" id="forest-modal" role="dialog" aria-modal="true" aria-labelledby="forest-title">
+  <dialog class="experience-modal" id="forest-modal" aria-labelledby="forest-title">
+    <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="閉じる" autofocus>×</button></div>
     <div class="experience-modal-panel">
-      <button class="modal-close" type="button" aria-label="閉じる">×</button>
       <div class="modal-status-row"><span class="modal-status">開発中</span><span class="modal-updated">2026/10/10 更新</span></div>
       <p class="modal-kicker">D-CON 2027 / AI / BACKEND / INFRASTRUCTURE</p>
       <h2 class="modal-title" id="forest-title">D-CON 2027向け森林保全システム「FOREST」開発</h2>
@@ -180,18 +90,18 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
-    <div class="experience-modal" id="unreal-modal" role="dialog" aria-modal="true" aria-labelledby="unreal-title">
+  <dialog class="experience-modal" id="unreal-modal" aria-labelledby="unreal-title">
+    <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="閉じる" autofocus>×</button></div>
     <div class="experience-modal-panel">
-      <button class="modal-close" type="button" aria-label="閉じる">×</button>
       <div class="modal-status-row"><span class="modal-status completed">制作終了</span><span class="modal-updated">2026/11/12 更新</span></div>
       <p class="modal-kicker">UNREAL ENGINE / WINDOWS</p>
       <h2 class="modal-title" id="unreal-title">KosenNITE｜中百舌鳥キャンパスをモチーフにした三人称シューティングゲーム</h2>
 
       <p class="modal-description">　中百舌鳥キャンパスをモチーフにした、Windows向けの三人称シューティングゲーム「KosenNITE」を制作しました。武器を拾い、部品で作成・強化しながら、道沿いのチェックポイントを攻略する構成です。</p>
       <p class="modal-description">　ライフル・ショットガン・サブマシンガンの射撃、照準、リロード、武器切り替え、ダッシュ・しゃがみ・ジャンプ・スライディング、武器の拾得と作成・強化、スキン選択、難易度設定、コース別の特殊能力、チェックポイント、勝敗判定、セーブ・再開などを実装しました。</p>
-      <p class="modal-description">　キャラクターにはGame Asset Studio「Taichi Character Pack」とUnreal Engine標準のManny・Quinn、射撃・移動アニメーションやライフルにはUnreal Engine標準素材を使用しています。
+      <p class="modal-description">　キャラクターにはGame Asset Studio「Taichi Character Pack」とUnreal Engine標準のManny・Quinn、射撃・移動アニメーションやライフルにはUnreal Engine標準素材を使用しています。</p>
       <p class="modal-description">　校舎はCesiumというオープンプラットフォームを使用しており、実測による完全再現ではありません。また、大阪公立大学等の公式作品ではありません。</p>
 
       <div class="kosennight-gallery" aria-label="KosenNIGHT スクリーンショット">
@@ -213,12 +123,12 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 
 
-  <div class="experience-modal" id="study-analysis-modal" role="dialog" aria-modal="true" aria-labelledby="study-analysis-title">
+  <dialog class="experience-modal" id="study-analysis-modal" aria-labelledby="study-analysis-title">
+    <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="閉じる" autofocus>×</button></div>
     <div class="experience-modal-panel">
-      <button class="modal-close" type="button" aria-label="閉じる">×</button>
       <div class="modal-status-row"><span class="modal-status completed">制作終了</span><span class="modal-updated">2026/9/30 更新</span></div>
       <p class="modal-kicker">PYTHON / SQLITE / GOOGLE COLAB</p>
       <h2 class="modal-title" id="study-analysis-title">学習記録・成績分析システム</h2>
@@ -229,101 +139,7 @@
 
       <a class="modal-project-link" href="https://colab.research.google.com/drive/1LoIzd_losA9ovLN9bGUcNbWAv-jxs43P?hl=ja" target="_blank" rel="noopener noreferrer">GOOGLE COLAB →</a>
     </div>
-  </div>
+  </dialog>
 
-  <script>
-    (() => {
-      const cards = [...document.querySelectorAll('.experience-card')];
-      const modals = [...document.querySelectorAll('.experience-modal')];
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduceMotion) document.documentElement.classList.add('motion-ready');
-
-      const closeModal = (modal) => {
-        if (!modal) return;
-        modal.classList.remove('is-open');
-        document.body.style.overflow = '';
-      };
-
-      cards.forEach((card) => {
-        const button = card.querySelector('.experience-toggle');
-        button.addEventListener('click', () => {
-          const modal = document.getElementById(card.dataset.modal);
-          if (!modal) return;
-          modal.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
-          modal.querySelector('.modal-close')?.focus();
-        });
-      });
-
-      modals.forEach((modal) => {
-        modal.querySelector('.modal-close')?.addEventListener('click', () => closeModal(modal));
-        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(modal); });
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        const openModal = document.querySelector('.experience-modal.is-open');
-        closeModal(openModal);
-      });
-
-
-      const filters = [...document.querySelectorAll('.experience-filter')];
-      const filterTrigger = document.querySelector('.experience-filter-trigger');
-      const filterMenu = document.querySelector('.experience-filter-menu');
-      const filterLabel = document.querySelector('.experience-filter-label');
-      const count = document.querySelector('.experience-count');
-      const validSkills = new Set(filters.map((button) => button.dataset.skill));
-      const applyFilter = (skill) => {
-        const selected = validSkills.has(skill) ? skill : 'all';
-        let visible = 0;
-        cards.forEach((card) => {
-          card.hidden = selected !== 'all' && !card.dataset.skills.split(' ').includes(selected);
-          if (!card.hidden) { visible++; card.classList.add('is-visible'); }
-        });
-        filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.skill === selected)));
-        const activeButton = filters.find((button) => button.dataset.skill === selected);
-        if (filterLabel && activeButton) filterLabel.textContent = activeButton.textContent.trim();
-        count.textContent = visible + '件の実績';
-      };
-      const readFilter = () => applyFilter(new URL(window.location.href).searchParams.get('skill'));
-      filterTrigger?.addEventListener('click', () => {
-        const open = filterMenu?.classList.toggle('is-open');
-        filterTrigger.setAttribute('aria-expanded', String(Boolean(open)));
-      });
-      filters.forEach((button) => button.addEventListener('click', () => {
-        const url = new URL(window.location.href);
-        if (button.dataset.skill === 'all') url.searchParams.delete('skill');
-        else url.searchParams.set('skill', button.dataset.skill);
-        window.history.pushState(null, '', url);
-        applyFilter(button.dataset.skill);
-        filterMenu?.classList.remove('is-open');
-        filterTrigger?.setAttribute('aria-expanded', 'false');
-      }));
-      document.addEventListener('click', (event) => {
-        if (!filterMenu?.classList.contains('is-open')) return;
-        if (event.target.closest('.experience-filter-wrap')) return;
-        filterMenu.classList.remove('is-open');
-        filterTrigger?.setAttribute('aria-expanded', 'false');
-      });
-      window.addEventListener('popstate', readFilter);
-      readFilter();
-
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        cards.forEach((card) => card.classList.add('is-visible'));
-        return;
-      }
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-
-      cards.forEach((card) => observer.observe(card));
-    })();
-  </script>
-  <script src="ui.js?v=20261204-no-progress" defer></script>
 </body>
 </html>
