@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --canvas: #000000;
-  --surface: #151515;
-  --raised: #232323;
+  --canvas: #111216;
+  --surface: #1b1c22;
+  --raised: #25262e;
   --text: #faf9f7;
   --muted: #bcbbc4;
-  --red: #ff454f;
+  --red: #ff646d;
   --gutter: clamp(1rem, 5vw, 5rem);
   --measure: 86rem;
   font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
@@ -91,7 +91,7 @@ img { display: block; max-width: 100%; }
   align-items: center;
   min-height: min(45rem, 82svh);
   padding: 4rem var(--gutter);
-  background: var(--canvas);
+  background: radial-gradient(ellipse at 87% 15%, #2b202b, transparent 64%), #17181d;
 }
 .hero-content { width: min(100%, var(--measure)); margin-inline: auto; }
 .hero-welcome {
@@ -155,7 +155,6 @@ img { display: block; max-width: 100%; }
 }
 .page-intro { margin-bottom: clamp(2rem, 5vw, 4.5rem); }
 .page-intro h1 {
-  color: var(--red);
   font-size: clamp(1.65rem, 9vw, 8.5rem);
   font-weight: 900;
   line-height: .94;
