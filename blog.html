@@ -5,49 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BLOG｜Le178</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/le-icon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="ui.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261205-redesign">
 </head>
 <body>
-  <a class="ui-skip-link" href="#main-content">本文へ移動</a>
-  <header class="site-header">
-    <a href="index.html" class="logo" aria-label="LePORTFOLIO ホーム"><span>Le</span>PORTFOLIO<span>.</span></a>
-    <nav aria-label="メインナビゲーション">
-      <a href="index.html"><span>HOME</span></a>
-      <a href="skill.html"><span>SKILL</span></a>
-      <a href="blog.html" aria-current="page"><span>BLOG</span></a>
-      <a href="certification.html"><span>CERTIFICATION</span></a>
-      <a href="experience.html"><span>EXPERIENCE</span></a>
+  <header>
+    <a href="index.html" class="logo"><span>Le</span>PORTFOLIO<span>.</span></a>
+    <nav>
+      <a href="skill.html">SKILL</a>
+      <a href="blog.html" class="active">BLOG</a>
+      <a href="certification.html">CERTIFICATION</a>
+      <a href="experience.html">EXPERIENCE</a>
     </nav>
   </header>
 
-  <main id="main-content" tabindex="-1" class="page blog-page">
-    <div class="page-intro">
-      <h1>BLOG</h1>
-      <p>活動・登壇・学習・制作などの記録を掲載しています。</p>
-    </div>
+  <main class="blog-page">
+    <h1 class="blog-title">BLOG</h1>
+    <p class="blog-lead">活動・登壇・学習・制作などの記録を掲載しています。</p>
 
     <div class="blog-list">
       <article class="blog-entry">
         <button class="blog-toggle" type="button" aria-haspopup="dialog" aria-controls="kamiyama-modal">
-          <span class="blog-entry-date">2026/10/24 SAT</span>
-          <span class="blog-entry-title">神山まるごと高専の学園祭を訪問しました。</span>
+          <span><span class="blog-entry-date">2026/10/24 SAT</span><span class="blog-entry-title">神山まるごと高専の学園祭を訪問しました。</span></span>
           <span class="blog-arrow" aria-hidden="true">→</span>
         </button>
       </article>
 
       <article class="blog-entry">
         <button class="blog-toggle" type="button" aria-haspopup="dialog" aria-controls="dcon-modal">
-          <span class="blog-entry-date">2026/10/23 FRI</span>
-          <span class="blog-entry-title">DCON 2027 一次審査通過</span>
+          <span><span class="blog-entry-date">2026/10/23 FRI</span><span class="blog-entry-title">DCON 2027 一次審査通過</span></span>
           <span class="blog-arrow" aria-hidden="true">→</span>
         </button>
       </article>
 
       <article class="blog-entry">
         <button class="blog-toggle" type="button" aria-haspopup="dialog" aria-controls="thanks-modal">
-          <span class="blog-entry-date">2026/7/26 SUN</span>
-          <span class="blog-entry-title">感謝状を頂きました。</span>
+          <span><span class="blog-entry-date">2026/7/26 SUN</span><span class="blog-entry-title">感謝状を頂きました。</span></span>
           <span class="blog-arrow" aria-hidden="true">→</span>
         </button>
       </article>
@@ -95,5 +90,45 @@
         </div>
     </div>
   </dialog>
+  <script>
+    (() => {
+      const triggers = [...document.querySelectorAll('.blog-toggle')];
+      let previousOverflow = '';
+      let activeTrigger = null;
+
+      triggers.forEach((trigger) => {
+        const modalId = trigger.getAttribute('aria-controls');
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+
+        trigger.addEventListener('click', () => {
+          activeTrigger = trigger;
+          previousOverflow = document.body.style.overflow;
+          modal.showModal();
+          modal.scrollTop = 0;
+          document.body.style.overflow = 'hidden';
+        });
+
+        modal.querySelector('.blog-modal-close')?.addEventListener('click', () => modal.close());
+        modal.addEventListener('click', (event) => {
+          const rect = modal.getBoundingClientRect();
+          if (
+            event.target === modal &&
+            (event.clientX < rect.left || event.clientX > rect.right ||
+             event.clientY < rect.top || event.clientY > rect.bottom)
+          ) {
+            modal.close();
+          }
+        });
+
+        modal.addEventListener('close', () => {
+          document.body.style.overflow = previousOverflow;
+          activeTrigger?.focus({ preventScroll: true });
+          activeTrigger = null;
+        });
+      });
+    })();
+  </script>
+  <script src="ui.js?v=20261204-no-progress" defer></script>
 </body>
 </html>

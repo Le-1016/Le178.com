@@ -5,33 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EXPERIENCE｜Le178</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo/le-icon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="ui.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261205-redesign">
 </head>
 <body>
-  <a class="ui-skip-link" href="#main-content">本文へ移動</a>
-  <header class="site-header">
-    <a href="index.html" class="logo" aria-label="LePORTFOLIO ホーム"><span>Le</span>PORTFOLIO<span>.</span></a>
-    <nav aria-label="メインナビゲーション">
-      <a href="index.html"><span>HOME</span></a>
-      <a href="skill.html"><span>SKILL</span></a>
-      <a href="blog.html"><span>BLOG</span></a>
-      <a href="certification.html"><span>CERTIFICATION</span></a>
-      <a href="experience.html" aria-current="page"><span>EXPERIENCE</span></a>
+  <header>
+    <a href="index.html" class="logo"><span>Le</span>PORTFOLIO<span>.</span></a>
+    <nav>
+      <a href="skill.html">SKILL</a>
+      <a href="blog.html">BLOG</a>
+      <a href="certification.html">CERTIFICATION</a>
+      <a href="experience.html" class="active">EXPERIENCE</a>
     </nav>
   </header>
 
-  <main id="main-content" tabindex="-1" class="page experience-page">
-    <div class="page-intro">
-      <h1>EXPERIENCE</h1>
-      <p>授業・制作・プロジェクトなどを通して取り組んでいる実践経験をまとめています。</p>
-    </div>
+  <main class="experience-page">
+    <h1 class="experience-title">EXPERIENCE</h1>
+    <p class="experience-lead">授業・制作・プロジェクトなどを通して取り組んでいる実践経験をまとめています。</p>
 
     <div class="experience-filter-wrap">
       <button class="experience-filter-trigger" type="button" aria-expanded="false" aria-controls="experience-filter-menu">
         <span class="experience-filter-label">すべて</span><span aria-hidden="true">▼</span>
       </button>
-      <div class="experience-filter-menu" id="experience-filter-menu" role="group" aria-label="スキルで実績を絞り込む" hidden>
+      <div class="experience-filter-menu" id="experience-filter-menu" role="group" aria-label="スキルで実績を絞り込む">
         <button class="experience-filter" type="button" data-skill="all" aria-pressed="true" aria-controls="experience-list">すべて</button>
         <button class="experience-filter" type="button" data-skill="go" aria-pressed="false" aria-controls="experience-list">Go</button>
         <button class="experience-filter" type="button" data-skill="sql" aria-pressed="false" aria-controls="experience-list">SQL</button>
@@ -40,32 +38,32 @@
     </div>
     <p class="experience-count" role="status" aria-live="polite"></p>
     <div class="experience-list" id="experience-list">
-      <section class="experience-card" data-skills="go sql" >
-        <button class="experience-toggle" type="button" aria-haspopup="dialog" aria-controls="forest-modal">
-          <span class="experience-card-title">D-CON 2027向け森林保全システム「FOREST」開発</span>
+      <section class="experience-card" data-skills="go sql" data-modal="forest-modal">
+        <button class="experience-toggle" type="button" aria-haspopup="dialog">
+          <h2 class="experience-card-title">D-CON 2027向け森林保全システム「FOREST」開発</h2>
           <span class="experience-arrow" aria-hidden="true">→</span>
         </button>
       </section>
 
-      <section class="experience-card" data-skills="unreal-engine" >
-        <button class="experience-toggle" type="button" aria-haspopup="dialog" aria-controls="unreal-modal">
-          <span class="experience-card-title">KosenNIGHT｜中百舌鳥キャンパスをモチーフにした三人称シューティング</span>
+      <section class="experience-card" data-skills="unreal-engine" data-modal="unreal-modal">
+        <button class="experience-toggle" type="button" aria-haspopup="dialog">
+          <h2 class="experience-card-title">KosenNIGHT｜中百舌鳥キャンパスをモチーフにした三人称シューティング</h2>
           <span class="experience-arrow" aria-hidden="true">→</span>
         </button>
       </section>
 
-      <section class="experience-card" data-skills="python" >
-        <button class="experience-toggle" type="button" aria-haspopup="dialog" aria-controls="study-analysis-modal">
-          <span class="experience-card-title">学習記録・成績分析システム</span>
+      <section class="experience-card" data-skills="python" data-modal="study-analysis-modal">
+        <button class="experience-toggle" type="button" aria-haspopup="dialog">
+          <h2 class="experience-card-title">学習記録・成績分析システム</h2>
           <span class="experience-arrow" aria-hidden="true">→</span>
         </button>
       </section>
     </div>
   </main>
 
-  <dialog class="experience-modal" id="forest-modal" aria-labelledby="forest-title">
-    <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="閉じる" autofocus>×</button></div>
+  <div class="experience-modal" id="forest-modal" role="dialog" aria-modal="true" aria-labelledby="forest-title">
     <div class="experience-modal-panel">
+      <button class="modal-close" type="button" aria-label="閉じる">×</button>
       <div class="modal-status-row"><span class="modal-status">開発中</span><span class="modal-updated">2026/10/10 更新</span></div>
       <p class="modal-kicker">D-CON 2027 / AI / BACKEND / INFRASTRUCTURE</p>
       <h2 class="modal-title" id="forest-title">D-CON 2027向け森林保全システム「FOREST」開発</h2>
@@ -90,18 +88,18 @@
         </div>
       </div>
     </div>
-  </dialog>
+  </div>
 
-  <dialog class="experience-modal" id="unreal-modal" aria-labelledby="unreal-title">
-    <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="閉じる" autofocus>×</button></div>
+    <div class="experience-modal" id="unreal-modal" role="dialog" aria-modal="true" aria-labelledby="unreal-title">
     <div class="experience-modal-panel">
+      <button class="modal-close" type="button" aria-label="閉じる">×</button>
       <div class="modal-status-row"><span class="modal-status completed">制作終了</span><span class="modal-updated">2026/11/12 更新</span></div>
       <p class="modal-kicker">UNREAL ENGINE / WINDOWS</p>
       <h2 class="modal-title" id="unreal-title">KosenNITE｜中百舌鳥キャンパスをモチーフにした三人称シューティングゲーム</h2>
 
       <p class="modal-description">　中百舌鳥キャンパスをモチーフにした、Windows向けの三人称シューティングゲーム「KosenNITE」を制作しました。武器を拾い、部品で作成・強化しながら、道沿いのチェックポイントを攻略する構成です。</p>
       <p class="modal-description">　ライフル・ショットガン・サブマシンガンの射撃、照準、リロード、武器切り替え、ダッシュ・しゃがみ・ジャンプ・スライディング、武器の拾得と作成・強化、スキン選択、難易度設定、コース別の特殊能力、チェックポイント、勝敗判定、セーブ・再開などを実装しました。</p>
-      <p class="modal-description">　キャラクターにはGame Asset Studio「Taichi Character Pack」とUnreal Engine標準のManny・Quinn、射撃・移動アニメーションやライフルにはUnreal Engine標準素材を使用しています。</p>
+      <p class="modal-description">　キャラクターにはGame Asset Studio「Taichi Character Pack」とUnreal Engine標準のManny・Quinn、射撃・移動アニメーションやライフルにはUnreal Engine標準素材を使用しています。
       <p class="modal-description">　校舎はCesiumというオープンプラットフォームを使用しており、実測による完全再現ではありません。また、大阪公立大学等の公式作品ではありません。</p>
 
       <div class="kosennight-gallery" aria-label="KosenNIGHT スクリーンショット">
@@ -123,12 +121,12 @@
         </div>
       </div>
     </div>
-  </dialog>
+  </div>
 
 
-  <dialog class="experience-modal" id="study-analysis-modal" aria-labelledby="study-analysis-title">
-    <div class="modal-toolbar"><button class="modal-close" type="button" aria-label="閉じる" autofocus>×</button></div>
+  <div class="experience-modal" id="study-analysis-modal" role="dialog" aria-modal="true" aria-labelledby="study-analysis-title">
     <div class="experience-modal-panel">
+      <button class="modal-close" type="button" aria-label="閉じる">×</button>
       <div class="modal-status-row"><span class="modal-status completed">制作終了</span><span class="modal-updated">2026/9/30 更新</span></div>
       <p class="modal-kicker">PYTHON / SQLITE / GOOGLE COLAB</p>
       <h2 class="modal-title" id="study-analysis-title">学習記録・成績分析システム</h2>
@@ -139,7 +137,101 @@
 
       <a class="modal-project-link" href="https://colab.research.google.com/drive/1LoIzd_losA9ovLN9bGUcNbWAv-jxs43P?hl=ja" target="_blank" rel="noopener noreferrer">GOOGLE COLAB →</a>
     </div>
-  </dialog>
+  </div>
 
+  <script>
+    (() => {
+      const cards = [...document.querySelectorAll('.experience-card')];
+      const modals = [...document.querySelectorAll('.experience-modal')];
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) document.documentElement.classList.add('motion-ready');
+
+      const closeModal = (modal) => {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      };
+
+      cards.forEach((card) => {
+        const button = card.querySelector('.experience-toggle');
+        button.addEventListener('click', () => {
+          const modal = document.getElementById(card.dataset.modal);
+          if (!modal) return;
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          modal.querySelector('.modal-close')?.focus();
+        });
+      });
+
+      modals.forEach((modal) => {
+        modal.querySelector('.modal-close')?.addEventListener('click', () => closeModal(modal));
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(modal); });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const openModal = document.querySelector('.experience-modal.is-open');
+        closeModal(openModal);
+      });
+
+
+      const filters = [...document.querySelectorAll('.experience-filter')];
+      const filterTrigger = document.querySelector('.experience-filter-trigger');
+      const filterMenu = document.querySelector('.experience-filter-menu');
+      const filterLabel = document.querySelector('.experience-filter-label');
+      const count = document.querySelector('.experience-count');
+      const validSkills = new Set(filters.map((button) => button.dataset.skill));
+      const applyFilter = (skill) => {
+        const selected = validSkills.has(skill) ? skill : 'all';
+        let visible = 0;
+        cards.forEach((card) => {
+          card.hidden = selected !== 'all' && !card.dataset.skills.split(' ').includes(selected);
+          if (!card.hidden) { visible++; card.classList.add('is-visible'); }
+        });
+        filters.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.skill === selected)));
+        const activeButton = filters.find((button) => button.dataset.skill === selected);
+        if (filterLabel && activeButton) filterLabel.textContent = activeButton.textContent.trim();
+        count.textContent = visible + '件の実績';
+      };
+      const readFilter = () => applyFilter(new URL(window.location.href).searchParams.get('skill'));
+      filterTrigger?.addEventListener('click', () => {
+        const open = filterMenu?.classList.toggle('is-open');
+        filterTrigger.setAttribute('aria-expanded', String(Boolean(open)));
+      });
+      filters.forEach((button) => button.addEventListener('click', () => {
+        const url = new URL(window.location.href);
+        if (button.dataset.skill === 'all') url.searchParams.delete('skill');
+        else url.searchParams.set('skill', button.dataset.skill);
+        window.history.pushState(null, '', url);
+        applyFilter(button.dataset.skill);
+        filterMenu?.classList.remove('is-open');
+        filterTrigger?.setAttribute('aria-expanded', 'false');
+      }));
+      document.addEventListener('click', (event) => {
+        if (!filterMenu?.classList.contains('is-open')) return;
+        if (event.target.closest('.experience-filter-wrap')) return;
+        filterMenu.classList.remove('is-open');
+        filterTrigger?.setAttribute('aria-expanded', 'false');
+      });
+      window.addEventListener('popstate', readFilter);
+      readFilter();
+
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        cards.forEach((card) => card.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+
+      cards.forEach((card) => observer.observe(card));
+    })();
+  </script>
+  <script src="ui.js?v=20261204-no-progress" defer></script>
 </body>
 </html>
