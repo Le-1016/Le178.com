@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261209-2">
-  <link rel="stylesheet" href="japanese-theme.css?v=20261209-2">
+  <link rel="stylesheet" href="style.css?v=20260903-0615">
+  <link rel="stylesheet" href="japanese-theme.css?v=20261030-1145">
   <style>
     header .logo {
       color: var(--white) !important;
@@ -170,22 +170,8 @@
       .profile-row { opacity: 1; transform: none; transition: none; }
     }
   </style>
-  <link rel="stylesheet" href="responsive.css?v=20261209-2">
-  <link rel="stylesheet" href="ui-system.css?v=20261209-2">
-  <style>
-    /* Home layout: restore fixed header and keep the original hero typography. */
-    body > header { position: fixed; z-index: 100; }
-    .hero-content { min-width: 0; max-width: 100%; }
-    .hero h1 { max-width: 100%; }
-    .hero-brand { white-space: nowrap; }
-    header .logo { display: inline-block !important; min-height: 0; }
-    @media (max-width: 600px) {
-      .hero h1 { font-size: clamp(22px, 7.5vw, 40px); }
-    }
-    @media (max-height: 500px) and (max-width: 900px) {
-      body > header { position: absolute; }
-    }
-  </style>
+  <link rel="stylesheet" href="responsive.css?v=20261008">
+  <link rel="stylesheet" href="ui-system.css?v=20261204-no-progress">
 </head>
 <body>
   <div class="background" aria-hidden="true">
@@ -218,7 +204,6 @@
         <div class="circle circle-2"></div>
         <div class="circle circle-3"></div>
       </div>
-      <div class="scroll-line" aria-hidden="true"></div>
     </section>
 
     <section id="profile" class="profile">
@@ -255,7 +240,6 @@
       </div>
     </section>
   </main>
-  <footer><div class="footer-line"></div></footer>
 
   <script>
     (() => {
@@ -280,6 +264,6 @@
       observer.observe(profile);
     })();
   </script>
-  <script src="ui.js?v=20261209-2" defer></script>
+  <script src="ui.js?v=20261204-no-progress" defer></script>
 </body>
 </html>
