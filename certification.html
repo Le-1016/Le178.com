@@ -1,0 +1,306 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CERTIFICATION | LePORTFOLIO.</title><style>
+*{box-sizing:border-box}body{margin:0;background:#080809;color:#f5efea;font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif}
+main,footer{width:min(88%,75rem);margin:auto}
+a{color:inherit;text-decoration:none}a:hover{color:#ff5858}a:focus-visible{outline:2px solid #ff5858;outline-offset:5px}
+
+.hero{padding:clamp(4rem,10vw,9rem) 0 clamp(3rem,6vw,5rem);background:radial-gradient(ellipse at 68% 30%,#270b10,transparent 64%)}
+h1{margin:0;font-weight:600;font-size:clamp(2.8rem,9vw,8rem);line-height:1.1;letter-spacing:-.04em}
+.hero p{font-size:clamp(1rem,2.3vw,1.5rem);color:#d5c7c3;margin:1.3rem 0 2rem}.works{display:inline-block;padding:.8rem 1.2rem;border:1px solid #cb3138}
+.directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:#141113;border:1px solid #ffffff26;padding:1.6rem;display:grid;gap:.55rem}.card:hover{background:#211316;border-color:#d5373e}.card b{font:700 clamp(1rem,2.3vw,1.65rem) Georgia}.card span{color:#d5c7c3}.card i{color:#ed4a50;font-style:normal;justify-self:end}
+footer{padding:2.5rem 0;color:#c5b4b1}.sub{padding:5rem 0}.sub p{color:#d5c7c3}
+@media(max-width:600px){.directory{grid-template-columns:1fr}}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="section-intro.css">
+<style>
+  main.certification-page { justify-content: flex-start; gap: 1.25rem; padding-block: clamp(2rem, 7vh, 5rem) 4rem; }
+  .certification-page > p { min-height: 0; }
+  .credential-list { list-style: none; width: min(100%, 54rem); margin: 1rem auto 0; padding: 0; text-align: left; }
+  .credential-list li { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: .35rem 1rem; align-items: baseline; padding: 1rem; border-top: 1px solid #fff3; }
+  .credential-list li:last-child { border-bottom: 1px solid #fff3; }
+  .credential-provider { color: var(--red, #e52222); font: 700 1rem/1.4 "Yu Mincho", "Hiragino Mincho ProN", serif; }
+  .credential-name { justify-self: start; color: #fff; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.5; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: #fff7; text-underline-offset: .26em; transition: color 220ms ease, text-decoration-color 220ms ease; }
+  .credential-name::after { content: "↗" / ""; display: inline-block; margin-inline-start: .4em; font-family: system-ui, sans-serif; text-decoration: none; }
+  .credential-list a.credential-name:is(:hover, :focus-visible) { color: var(--red); text-decoration-color: currentColor; }
+  @media (prefers-reduced-motion: reduce) { .credential-name { transition: none; } }
+  @media (max-width: 520px) {
+    .credential-list li { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+<link rel="stylesheet" href="night-city.css">
+<script src="night-city-flight.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- shared header styles -->
+<style>
+    :root {
+      color-scheme: dark;
+      --white: #f1f1f1;
+      --red: #e52222;
+    }
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+
+
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-sizing: content-box;
+      isolation: isolate;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: clamp(5rem, 4.92vw, 7.75rem);
+      padding-inline: 6.35% 6.6%;
+      border-bottom: 1px solid var(--red);
+      background: linear-gradient(105deg, #050607, #050505 50%, #080505);
+      color: var(--white);
+      font-family: "Noto Serif JP", "Yu Mincho", "Times New Roman", serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .site-header *, .site-header *::after { box-sizing: border-box; }
+
+    .site-header a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand {
+      font-size: clamp(1.3125rem, 1.3vw, 1.875rem);
+      font-weight: 800;
+      letter-spacing: .035em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to right, #d20b19, #c41120 calc(6.35% + 10.5rem), #000 50%);
+      opacity: 0;
+      transition: opacity .35s ease-in-out;
+    }
+
+    .brand, .brand span { transition: color .13s ease; }
+
+    @media (hover: hover) and (forced-colors: none) {
+      .site-header:has(> .brand:hover)::before { opacity: 1; }
+      .site-header .brand:hover { color: #000; transition-delay: .14s; }
+      .brand:hover span { color: #fff; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header::before, .site-header .brand, .site-header .brand:hover, .brand span { transition: none; }
+    }
+
+    .menu {
+      --sweep: 360ms cubic-bezier(.22, .65, .35, 1);
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 1.9vw, 3rem);
+      font-size: clamp(.9375rem, 1vw, 1.375rem);
+      letter-spacing: .026em;
+    }
+
+    @media (min-width: 47.01rem) {
+      .site-header > * { position: relative; bottom: min(.2vw, 5px); }
+    }
+
+    .menu a {
+      position: relative;
+      display: block;
+      padding-block: .75em;
+      background: linear-gradient(var(--red), var(--red)) left center / 0% 100% no-repeat;
+      background-color: var(--white);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-size var(--sweep);
+    }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 .36em;
+      height: 2px;
+      background-color: var(--red);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform var(--sweep);
+    }
+
+    .menu a:is(:hover, :focus-visible) {
+      background-size: 100% 100%;
+    }
+
+    .menu a:is(:hover, :focus-visible)::after {
+      transform: scaleX(1);
+    }
+
+    .site-header a:focus-visible {
+      outline: 1px solid var(--white);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 47rem) {
+      .site-header::before {
+        background: linear-gradient(to bottom, transparent 32%, #000 65%),
+                    linear-gradient(to right, #d20b19, #c41120 calc(50% + 5.5rem), #000);
+      }
+      .site-header {
+        flex-direction: column;
+        padding: 1.125rem 4% .5rem;
+        gap: .5rem;
+      }
+
+      .menu {
+        width: min(100%, 31rem);
+        justify-content: space-between;
+        gap: .5rem;
+        flex-wrap: wrap;
+        font-size: clamp(.6875rem, 3.55vw, .9375rem);
+      }
+
+      .menu a { padding-block: max(.75em, 1.375rem - .6em); }
+      .menu a::after { top: calc(50% + 1em); bottom: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .menu a, .menu a::after { transition: none; }
+    }
+
+    @media (forced-colors: active) {
+      .menu a { color: LinkText; }
+      .menu a::after { background-color: LinkText; }
+    }
+    @media (max-height: 510px) {
+      .site-header { min-height: 3rem; padding-block: 0; gap: 0; }
+      .site-header > * { bottom: 0; }
+    }
+    @media (max-height: 510px) and (min-width: 580px) {
+      .site-header { flex-direction: row; }
+      .menu { width: auto; gap: 2.4vw; font-size: clamp(.68rem, 1.9vw, .94rem); }
+    }
+  </style>
+<!-- end shared header styles -->
+</head><body>
+<canvas class="city-motion" aria-hidden="true"></canvas>
+<header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="LePORTFOLIO トップ"><span>Le</span>PORTFOLIO<span>.</span></a>
+    <nav class="menu" aria-label="メインメニュー" lang="en">
+      <a href="skill.html">SKILL</a>
+      <a href="blog.html">BLOG</a>
+      <a href="certification.html">CERTIFICATION</a>
+      <a href="experience.html">EXPERIENCE</a>
+    </nav>
+  </header>
+  <main class="sub certification-page">
+    <h1>CERTIFICATION</h1>
+    <p>資格・講座の修了</p>
+    <ul class="credential-list" aria-label="資格・講座一覧">
+      <li><span class="credential-provider">GUGA</span><a class="credential-name" href="https://guga.or.jp/outline/">生成AIパスポート</a></li>
+      <li><span class="credential-provider">IPA</span><a class="credential-name" href="https://www.ipa.go.jp/shiken/kubun/sg.html">情報セキュリティマネジメント試験</a></li>
+      <li><span class="credential-provider">BSI</span><a class="credential-name" href="https://www.bsigroup.com/ja-JP/training-courses/42001-awareness-on-demand-elearning-jp/">AIマネジメントシステム入門研修</a></li>
+      <li><span class="credential-provider">東大松尾研</span><a class="credential-name" href="https://weblab.t.u-tokyo.ac.jp/lecture/course-list/axel/">AXエバンジェリスト講座</a></li>
+      <li><span class="credential-provider">東大松尾研</span><a class="credential-name" href="https://weblab.t.u-tokyo.ac.jp/news/2026-0706/">高専AI実践ブートキャンプ2026</a></li>
+    </ul>
+  </main>
+</body></html>

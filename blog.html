@@ -1,0 +1,415 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BLOG | LePORTFOLIO.</title><style>
+*{box-sizing:border-box}body{margin:0;background:#080809;color:#f5efea;font-family:"Yu Mincho","Hiragino Mincho ProN",Georgia,serif}
+main,footer{width:min(88%,75rem);margin:auto}
+a{color:inherit;text-decoration:none}a:hover{color:#ff5858}a:focus-visible{outline:2px solid #ff5858;outline-offset:5px}
+
+.hero{padding:clamp(4rem,10vw,9rem) 0 clamp(3rem,6vw,5rem);background:radial-gradient(ellipse at 68% 30%,#270b10,transparent 64%)}
+h1{margin:0;font-weight:600;font-size:clamp(2.8rem,9vw,8rem);line-height:1.1;letter-spacing:-.04em}
+.hero p{font-size:clamp(1rem,2.3vw,1.5rem);color:#d5c7c3;margin:1.3rem 0 2rem}.works{display:inline-block;padding:.8rem 1.2rem;border:1px solid #cb3138}
+.directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:#141113;border:1px solid #ffffff26;padding:1.6rem;display:grid;gap:.55rem}.card:hover{background:#211316;border-color:#d5373e}.card b{font:700 clamp(1rem,2.3vw,1.65rem) Georgia}.card span{color:#d5c7c3}.card i{color:#ed4a50;font-style:normal;justify-self:end}
+footer{padding:2.5rem 0;color:#c5b4b1}.sub{padding:5rem 0}.sub p{color:#d5c7c3}
+@media(max-width:600px){.directory{grid-template-columns:1fr}}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="section-intro.css">
+<style>
+  .sub.blog-page {
+    --intro-title-size: clamp(2.4rem, min(9vw, 13dvh), 7rem);
+    --intro-text-size: clamp(.9rem, 2.2dvh, 1.25rem);
+    --intro-slot: calc(min(24vw, 13rem, 29dvh) * 18 / 13);
+    --intro-space: max(0px, (100dvh - var(--header-height, 5rem) - var(--intro-title-size) - var(--intro-text-size) * 3 - var(--intro-slot) - 2rem) / 4);
+    flex: none;
+    gap: calc(.5rem + var(--intro-space));
+    padding-block: calc(.5rem + var(--intro-space)) 5rem;
+  }
+  .blog-feed { width: min(100%, 42rem); margin: 0 auto; display: grid; gap: 1rem; text-align: left; }
+  .blog-feed > article { border: 1px solid var(--red); border-radius: .75rem; background: #100b0c; overflow: hidden; }
+  .post-image { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 1px solid var(--red); }
+  .post-gallery { position: relative; margin: 0; }
+  .post-date { display: block; padding: clamp(1rem, 3vw, 1.6rem) 0 0; margin-inline: clamp(1rem, 3vw, 1.6rem); color: var(--red); font: 600 .85rem/1.3 system-ui, sans-serif; }
+  .post-date + .post-title { padding-top: .5rem; }
+  .post-gallery img { height: auto; }
+  .post-gallery img[hidden] { display: none; }
+  .gallery-toggle { position: absolute; right: .65rem; bottom: .65rem; padding: .4rem .7rem; border: 1px solid var(--red); border-radius: .3rem; background: #000d; color: #fff; cursor: pointer; }
+  .post-gallery .post-talk-image { object-position: center 72%; }
+  .post-gallery .post-festival-venue { object-position: center 56%; }
+  .post-gallery .post-kosensai-campus { object-position: center 65%; }
+  .post-content { position: relative; }
+  .blog-post summary {
+    position: absolute;
+    inset-block-start: .5rem;
+    inset-inline-end: .5rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .blog-post summary::-webkit-details-marker { display: none; }
+  .blog-post summary::after {
+    content: "▼";
+    color: #fff;
+    font-size: .85rem;
+  }
+  .blog-post summary:is(:hover, :focus-visible)::after { color: var(--red); }
+  .blog-post summary:focus-visible { outline: 2px solid var(--red); outline-offset: -3px; }
+  .post-title { margin: 0; padding: clamp(1rem, 3vw, 1.6rem); padding-inline-end: 3.6rem; font-size: clamp(1.2rem, 3.2vw, 1.55rem); line-height: 1.45; }
+  .post-body { display: flow-root; padding: 0 clamp(1rem, 3vw, 1.6rem); color: #eee5e6; line-height: 1.8; }
+  .post-body a { text-decoration: underline; }
+  .post-body a.event-link, .post-body a.school-fair-link { color: var(--red); }
+  .post-body a:hover { color: var(--red); }
+  @media (prefers-reduced-motion: no-preference) {
+    .blog-post summary::after { transition: color 180ms ease; }
+    @supports (interpolate-size: allow-keywords) {
+      .blog-post { interpolate-size: allow-keywords; }
+      .blog-post::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 320ms ease, content-visibility 320ms allow-discrete;
+      }
+      .blog-post[open]::details-content { block-size: auto; }
+    }
+  }
+</style>
+<link rel="stylesheet" href="night-city.css">
+<script src="night-city-flight.js" defer></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- shared header styles -->
+<style>
+    :root {
+      color-scheme: dark;
+      --white: #f1f1f1;
+      --red: #e52222;
+    }
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+
+
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-sizing: content-box;
+      isolation: isolate;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: clamp(5rem, 4.92vw, 7.75rem);
+      padding-inline: 6.35% 6.6%;
+      border-bottom: 1px solid var(--red);
+      background: linear-gradient(105deg, #050607, #050505 50%, #080505);
+      color: var(--white);
+      font-family: "Noto Serif JP", "Yu Mincho", "Times New Roman", serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .site-header *, .site-header *::after { box-sizing: border-box; }
+
+    .site-header a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand {
+      font-size: clamp(1.3125rem, 1.3vw, 1.875rem);
+      font-weight: 800;
+      letter-spacing: .035em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to right, #d20b19, #c41120 calc(6.35% + 10.5rem), #000 50%);
+      opacity: 0;
+      transition: opacity .35s ease-in-out;
+    }
+
+    .brand, .brand span { transition: color .13s ease; }
+
+    @media (hover: hover) and (forced-colors: none) {
+      .site-header:has(> .brand:hover)::before { opacity: 1; }
+      .site-header .brand:hover { color: #000; transition-delay: .14s; }
+      .brand:hover span { color: #fff; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header::before, .site-header .brand, .site-header .brand:hover, .brand span { transition: none; }
+    }
+
+    .menu {
+      --sweep: 360ms cubic-bezier(.22, .65, .35, 1);
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 1.9vw, 3rem);
+      font-size: clamp(.9375rem, 1vw, 1.375rem);
+      letter-spacing: .026em;
+    }
+
+    @media (min-width: 47.01rem) {
+      .site-header > * { position: relative; bottom: min(.2vw, 5px); }
+    }
+
+    .menu a {
+      position: relative;
+      display: block;
+      padding-block: .75em;
+      background: linear-gradient(var(--red), var(--red)) left center / 0% 100% no-repeat;
+      background-color: var(--white);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-size var(--sweep);
+    }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 .36em;
+      height: 2px;
+      background-color: var(--red);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform var(--sweep);
+    }
+
+    .menu a:is(:hover, :focus-visible) {
+      background-size: 100% 100%;
+    }
+
+    .menu a:is(:hover, :focus-visible)::after {
+      transform: scaleX(1);
+    }
+
+    .site-header a:focus-visible {
+      outline: 1px solid var(--white);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 47rem) {
+      .site-header::before {
+        background: linear-gradient(to bottom, transparent 32%, #000 65%),
+                    linear-gradient(to right, #d20b19, #c41120 calc(50% + 5.5rem), #000);
+      }
+      .site-header {
+        flex-direction: column;
+        padding: 1.125rem 4% .5rem;
+        gap: .5rem;
+      }
+
+      .menu {
+        width: min(100%, 31rem);
+        justify-content: space-between;
+        gap: .5rem;
+        flex-wrap: wrap;
+        font-size: clamp(.6875rem, 3.55vw, .9375rem);
+      }
+
+      .menu a { padding-block: max(.75em, 1.375rem - .6em); }
+      .menu a::after { top: calc(50% + 1em); bottom: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .menu a, .menu a::after { transition: none; }
+    }
+
+    @media (forced-colors: active) {
+      .menu a { color: LinkText; }
+      .menu a::after { background-color: LinkText; }
+    }
+    @media (max-height: 510px) {
+      .site-header { min-height: 3rem; padding-block: 0; gap: 0; }
+      .site-header > * { bottom: 0; }
+    }
+    @media (max-height: 510px) and (min-width: 580px) {
+      .site-header { flex-direction: row; }
+      .menu { width: auto; gap: 2.4vw; font-size: clamp(.68rem, 1.9vw, .94rem); }
+    }
+  </style>
+<!-- end shared header styles -->
+</head><body>
+<canvas class="city-motion" aria-hidden="true"></canvas>
+<header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="LePORTFOLIO トップ"><span>Le</span>PORTFOLIO<span>.</span></a>
+    <nav class="menu" aria-label="メインメニュー" lang="en">
+      <a href="skill.html">SKILL</a>
+      <a href="blog.html">BLOG</a>
+      <a href="certification.html">CERTIFICATION</a>
+      <a href="experience.html">EXPERIENCE</a>
+    </nav>
+  </header>
+  <main class="sub blog-page">
+    <h1>BLOG</h1>
+    <p>活動・登壇などをまとめています。</p>
+    <section class="blog-feed" aria-label="記事一覧">
+      <article>
+        <figure class="post-gallery">
+          <img class="post-image post-kosensai-campus" src="blog-kosensai-campus.jpg" alt="第62回高専祭の看板と来場者でにぎわう校内">
+          <img class="post-image" src="blog-kosensai-stage.jpg" alt="青い照明が光る高専祭のステージと観客" hidden>
+          <button class="gallery-toggle" type="button" aria-label="ステージの写真を表示">1 / 2 →</button>
+        </figure>
+        <div class="post-content">
+          <time class="post-date" datetime="2026-11-07">2026.11.7 SAT</time>
+          <h2 class="post-title">本校で高専祭が開催されました</h2>
+          <details class="blog-post">
+            <summary aria-label="本校で高専祭が開催されましたの記事本文"></summary>
+            <div class="post-body">
+              <p>本日、公立大高専の第62回高専祭に参加しました。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article>
+        <figure class="post-gallery">
+          <img class="post-image" src="blog-marugoto-campus.jpg" alt="まるごと祭の装飾が施された神山高専の校舎">
+          <img class="post-image post-festival-venue" src="blog-marugoto-venue.jpg" alt="来場者が集まるまるごと祭の屋内会場" hidden>
+          <button class="gallery-toggle" type="button" aria-label="屋内会場の写真を表示">1 / 2 →</button>
+        </figure>
+        <div class="post-content">
+          <time class="post-date" datetime="2026-10-27">2026.10.27 TUE</time>
+          <h2 class="post-title">神山高専の学園祭を訪問しました</h2>
+          <details class="blog-post">
+            <summary aria-label="神山高専の学園祭を訪問しましたの記事本文"></summary>
+            <div class="post-body">
+              <p><a class="event-link" href="https://2026.marugotosai.jp/">まるごと祭2026</a></p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article>
+        <figure class="post-gallery">
+          <img class="post-image" src="blog-school-fair-group.jpg" alt="進学フェアの高校生トークイベントでの集合写真">
+          <img class="post-image post-talk-image" src="blog-school-fair-talk.jpg" alt="進学フェアで高専の学校生活について話している様子" hidden>
+          <button class="gallery-toggle" type="button" aria-label="登壇写真を表示">1 / 2 →</button>
+        </figure>
+        <div class="post-content">
+          <time class="post-date" datetime="2026-07-26">2026.7.26 SUN</time>
+          <h2 class="post-title">感謝状をいただきました</h2>
+          <details class="blog-post">
+            <summary aria-label="感謝状をいただきましたの記事本文"></summary>
+            <div class="post-body">
+              <p>本日、インテックス大阪で開催された<a class="school-fair-link" href="https://www.pref.osaka.lg.jp/o180030/koto_kaikaku/kokomiryoku/shingakufea_2027.html">大阪府公立高校進学フェア</a>にて、公立大高専の代表として中学生に学校生活などをスピーチするイベントに登壇しました。後日、大阪府教育委員会から感謝状をいただきました。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    const blogPage = document.querySelector('.blog-page');
+    new ResizeObserver(([entry]) => {
+      blogPage.style.setProperty('--header-height', entry.target.getBoundingClientRect().height + 'px');
+    }).observe(document.querySelector('.site-header'));
+    document.querySelectorAll('.post-gallery').forEach(gallery => {
+      const [first, second] = gallery.querySelectorAll('img');
+      const toggle = gallery.querySelector('.gallery-toggle');
+      toggle.addEventListener('click', () => {
+        const showSecond = second.hidden;
+        first.hidden = showSecond;
+        second.hidden = !showSecond;
+        toggle.textContent = showSecond ? '← 2 / 2' : '1 / 2 →';
+        toggle.setAttribute('aria-label', (showSecond ? first : second).alt + 'を表示');
+      });
+    });
+  </script>
+</body>
+</html>

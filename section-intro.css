@@ -1,0 +1,44 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: #000;
+  color: #fff;
+  font-family: "Yu Mincho", serif;
+}
+
+main.sub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: .5rem;
+  width: 100%;
+  padding: .5rem 7.65%;
+  text-align: center;
+}
+
+.sub > h1 {
+  margin: 0;
+  color: var(--red, #e52222);
+  font-size: clamp(2.4rem, min(9vw, 13dvh), 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.sub > p {
+  min-height: 3em;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(.9rem, 2.2dvh, 1.25rem);
+  line-height: 1.5;
+}
+
+.sub-actions {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(min(24vw, 13rem, 29dvh) * 18 / 13);
+}

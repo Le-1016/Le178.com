@@ -1,0 +1,15 @@
+body { isolation: isolate; }
+.city-motion {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 1;
+  mask-image: radial-gradient(ellipse 55% 35% at 50% 29%, #0004 0%, #0007 42%, #000 100%);
+}
+body:has(#opened-pack:not([hidden])) .city-motion { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .city-motion { transition: opacity 700ms ease-in-out; }
+}

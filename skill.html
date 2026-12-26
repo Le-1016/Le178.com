@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKILL | LePORTFOLIO.</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<style>
+body { margin: 0; background: #000; color: #fff; font-family: "Yu Mincho", serif; }
+
+a { color: inherit; text-underline-offset: .3em; }
+a:hover, h1 { color: #e52222; }
+main { --intro-gap: clamp(.75rem, 2.6dvh, 1.5rem); padding: var(--intro-gap) 7.65%; }
+main > h1 { font-size: clamp(2.4rem, min(9vw, 13dvh), 7rem); line-height: 1; margin: 0; text-align: center; }
+main > p { margin: 0; font-size: clamp(.9rem, 2.2dvh, 1.25rem); line-height: 1.5; text-align: center; }
+main > :is(h1, p) { text-shadow: 0 2px 5px #000, 0 3px 16px #000a; }
+main:has(#opened-pack[hidden]) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: .5rem;
+  min-height: calc(100dvh - var(--skill-header-height, 5rem));
+  padding-block: .5rem;
+}
+html:has(#opened-pack:not([hidden])) { overflow: hidden; }
+main:has(#opened-pack:not([hidden])) { padding: 0; }
+main:has(#opened-pack:not([hidden])) > :is(h1, p) { display: none; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap">
+<style>
+.skill-packs-view, .skill-packs-view * { box-sizing: border-box; }
+.skill-packs-view :where(button) { background: #160b0e; color: white; border: 1px solid #9c2b35; border-radius: 50%; width: 2.6rem; height: 2.6rem; font: inherit; cursor: pointer; }
+.skill-packs-view :where(button:hover) { background: #a51223; }
+.deck { display: flex; gap: 1.2rem; padding: 2rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: #b7192a #211015; }
+.card { flex: 0 0 min(15rem, 72vw); aspect-ratio: 2 / 3; scroll-snap-align: start; scroll-margin-inline: 1rem; display: grid; grid-template-rows: auto 1fr auto; border: 1px solid #e52222; padding: 1rem; border-radius: .8rem; background: transparent; }
+.category {
+  color: #e52222;
+  font: 400 clamp(1rem, 4vw, 1.25rem)/1.3 Orbitron, "Segoe UI", Arial, sans-serif;
+  letter-spacing: .035em;
+}
+.emblem { display: grid; place-items: center; margin: .8rem 0; border: 1px solid #e52222; font-size: 4.6rem; }
+.emblem img { width: 4.6rem; height: 4.6rem; object-fit: contain; }
+.card { width: auto; height: auto; color: #fff; cursor: pointer; }
+.card:hover { background: transparent; }
+.card:disabled { cursor: default; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 170ms ease-out, box-shadow 220ms ease-out;
+    transform: perspective(900px) translateY(0) scale(1) rotateX(0deg) rotateY(0deg);
+  }
+  .card:enabled:hover {
+    z-index: 1;
+    transform: perspective(900px) translateY(-8px) scale(1.035) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    box-shadow: 0 14px 22px #000c;
+  }
+}
+.card-face { display: grid; grid-row: 1 / -1; grid-column: 1; align-content: center; gap: 1rem; }
+.card { padding: 0; border: 0; }
+.card-turn {
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  padding: 1rem;
+  border: 1px solid #e52222;
+  border-radius: inherit;
+}
+.card-face[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .card-face[hidden] { display: grid; pointer-events: none; }
+  .card-turn {
+    transform: perspective(800px) rotateY(0deg);
+    transform-style: preserve-3d;
+    transition: transform 420ms ease-in-out;
+  }
+  .card[aria-pressed="true"] .card-turn { transform: perspective(800px) rotateY(180deg); }
+  .card-face { backface-visibility: hidden; }
+  .card-back { transform: rotateY(180deg); }
+}
+.card-front { grid-template-rows: auto 1fr; }
+.card-front .emblem { margin: 0; min-height: 0; padding: .3rem; container-type: inline-size; }
+.card-front .emblem i { font-size: 96cqw; line-height: 1; }
+.card-front .emblem :is(img, svg) { width: 96%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.card-back { position: relative; padding-bottom: 1.15rem; text-align: left; gap: .65rem; font-size: clamp(.72rem, 2.5vw, .9rem); line-height: 1.45; }
+.card-back .card-wordmark {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  color: #fff;
+  font: 700 clamp(.52rem, 1.8vw, .78rem)/1 Georgia, serif;
+  white-space: nowrap;
+}
+.card-wordmark span { color: var(--red, #e52222); }
+.card-back strong { padding: 0 0 .8rem; border-bottom: 1px solid #e52222; font-size: 1.5rem; line-height: 1.2; }
+.card-back b { display: block; margin-bottom: .2rem; color: #ff7777; }
+.deck { overflow: hidden; scroll-snap-type: none; }
+.deck {
+  position: relative;
+  perspective: 1050px;
+  height: calc(min(15rem, 55vw) * 1.5 + 4rem);
+}
+#opened-pack:not([hidden]) {
+  --open-height: calc(100dvh - var(--skill-header-height, 5rem));
+  --card-width: min(17rem, 62vw, max(4rem, (var(--open-height) - 10.5rem) / 1.5));
+  height: var(--open-height);
+  padding-block: .5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+#opened-pack .deck { flex: 0 0 auto; height: calc(var(--card-width) * 1.5 + 2rem); padding: 0; overflow: visible; }
+#opened-pack :is(.deck-controls, .pack-return) { margin-block: 0; }
+.card-slot { position: absolute; top: 50%; left: 50%; translate: 0 -50%; width: var(--card-width); }
+.card-slot .card { width: 100%; }
+.deck-controls { display: flex; justify-content: center; gap: 1.5rem; margin-top: .5rem; }
+.card-hint { margin: 0; padding-inline: .5rem; color: #fff; text-align: center; font-size: clamp(.8rem, 2.2dvh, 1rem); line-height: 1.4; }
+.deck-controls button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; background: transparent; }
+.deck-controls button::before {
+  content: "";
+  width: 1.15rem;
+  height: 1.35rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.deck-controls button:first-child::before { rotate: 180deg; }
+.deck-controls button:enabled:is(:hover, :focus-visible)::before { background: #e52222; scale: 1.2; }
+.deck-controls button:enabled:active::before { scale: .82; }
+.deck-controls button:disabled { opacity: .3; cursor: default; }
+.packs { display: flex; justify-content: center; gap: clamp(.5rem, 3vw, 2rem); }
+.packs[hidden], #opened-pack[hidden] { display: none; }
+.pack {
+  position: relative;
+  isolation: isolate;
+  width: min(24vw, 13rem, 29dvh);
+  height: auto;
+  aspect-ratio: 13 / 18;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+  color: #100608;
+  font: 700 clamp(.75rem, 1.7vw, 1.15rem)/1.25 Orbitron, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.pack:hover { background: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .pack { transition: transform 180ms ease-out; }
+  .pack:not([data-opening]):is(:hover, :focus-visible) { transform: translateY(-15px); }
+}
+.pack::before, .pack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, #36030c60 0 1px, #fff3 1px 2px, transparent 2px 5px) top / 100% 8% no-repeat,
+    repeating-linear-gradient(90deg, #36030c60 0 1px, #fff3 1px 2px, transparent 2px 5px) bottom / 100% 8% no-repeat,
+    linear-gradient(105deg, #700c1c, #e52222 13%, #ff7981 28%, #ef343b 40%, #a8142c 83%, #e52222);
+  box-shadow: inset 0 8px #32081255, inset 0 -8px #32081255;
+  border: 1px solid #f6656c;
+  border-radius: inherit;
+}
+.pack:not([data-opening])::after { visibility: hidden; }
+.pack[data-opening]::before { clip-path: polygon(0 0,100% 0,100% 17%,82% 19%,63% 16%,47% 19%,28% 16%,13% 19%,0 17%); }
+.pack[data-opening]::after { clip-path: polygon(0 17%,13% 19%,28% 16%,47% 19%,63% 16%,82% 19%,100% 17%,100% 100%,0 100%); }
+.pack > span:not(.pack-pulled-card) { display: block; padding-inline: .25rem; }
+.pack[data-opening] > span:not(.pack-pulled-card) { animation: tear-label 650ms ease both; }
+.pack[data-opening]::before { animation: tear-top 650ms ease both; }
+.pack[data-opening]::after { animation: tear-bottom 650ms ease both; }
+.pack .pack-pulled-card {
+  position: absolute;
+  inset: 13% 9% 9%;
+  display: grid;
+  place-items: center;
+  z-index: -1;
+  border: 1px solid #e52222;
+  border-radius: .22rem;
+  background:
+    repeating-linear-gradient(90deg, #37071170 0 1px, #ffffff45 1px 2px, transparent 2px 4px) top / 100% 10% no-repeat,
+    repeating-linear-gradient(90deg, #37071170 0 1px, #ffffff45 1px 2px, transparent 2px 4px) bottom / 100% 10% no-repeat,
+    linear-gradient(110deg, #8b0e24, #f6424c 28%, #ff8586 41%, #d82038 61%, #8b0e24);
+  color: #fff;
+  pointer-events: none;
+  animation: pull-card 710ms var(--delay) cubic-bezier(.2,.72,.3,1) both;
+}
+.pack-pulled-card::after { content: ""; width: 31%; aspect-ratio: 1; border: 1px solid #500a16; rotate: 45deg; }
+@keyframes pull-card {
+  from { opacity: 0; transform: translateY(12%) scale(.72); }
+  16%, 57% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--card-x), var(--card-y)) rotate(var(--card-spin)) scale(.88); }
+}
+.pack-scrap {
+  position: absolute;
+  z-index: 1;
+  top: 18%;
+  left: var(--start);
+  width: var(--size);
+  height: calc(var(--size) * .7);
+  background: linear-gradient(140deg, #ffd0cc, #e52222 48%, #850c20);
+  clip-path: polygon(0 15%, 82% 0, 100% 72%, 21% 100%);
+  pointer-events: none;
+  animation: scatter-foil 660ms 290ms cubic-bezier(.16,.76,.39,1) both;
+}
+@keyframes scatter-foil {
+  0% { opacity: 0; transform: scale(.2); }
+  12% { opacity: 1; }
+  65% { opacity: .9; }
+  to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); }
+}
+@keyframes tear-top {
+  24% { transform: translateY(-2%) rotate(-2deg); }
+  65% { opacity: 1; }
+  to { transform: translate(48%, -36%) rotate(24deg); opacity: 0; }
+}
+@keyframes tear-bottom {
+  24% { transform: translateY(2%) rotate(1deg); }
+  60% { opacity: 1; }
+  to { transform: translateY(36%); opacity: 0; }
+}
+@keyframes tear-label { 35% { opacity: 1; } to { transform: translateY(3rem); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  #opened-pack:not([hidden]) .deck { animation: pack-reveal 450ms cubic-bezier(.15,.75,.25,1) both; }
+  @keyframes pack-reveal { from { transform: translateY(2.5rem) scale(.88); opacity: 0; } }
+}
+.pack-return { display: block; width: auto; margin: 1rem auto 0; padding: 0 1rem; border-radius: .3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .deck-controls button::before { transition: scale 160ms ease-out, background-color 160ms ease; }
+  .deck-controls button { transition: opacity 180ms ease; }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="night-city.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- shared header styles -->
+<style>
+    :root {
+      color-scheme: dark;
+      --white: #f1f1f1;
+      --red: #e52222;
+    }
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+    }
+
+
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-sizing: content-box;
+      isolation: isolate;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: clamp(5rem, 4.92vw, 7.75rem);
+      padding-inline: 6.35% 6.6%;
+      border-bottom: 1px solid var(--red);
+      background: linear-gradient(105deg, #050607, #050505 50%, #080505);
+      color: var(--white);
+      font-family: "Noto Serif JP", "Yu Mincho", "Times New Roman", serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .site-header *, .site-header *::after { box-sizing: border-box; }
+
+    .site-header a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand {
+      font-size: clamp(1.3125rem, 1.3vw, 1.875rem);
+      font-weight: 800;
+      letter-spacing: .035em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to right, #d20b19, #c41120 calc(6.35% + 10.5rem), #000 50%);
+      opacity: 0;
+      transition: opacity .35s ease-in-out;
+    }
+
+    .brand, .brand span { transition: color .13s ease; }
+
+    @media (hover: hover) and (forced-colors: none) {
+      .site-header:has(> .brand:hover)::before { opacity: 1; }
+      .site-header .brand:hover { color: #000; transition-delay: .14s; }
+      .brand:hover span { color: #fff; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header::before, .site-header .brand, .site-header .brand:hover, .brand span { transition: none; }
+    }
+
+    .menu {
+      --sweep: 360ms cubic-bezier(.22, .65, .35, 1);
+      display: flex;
+      align-items: center;
+      gap: clamp(1.25rem, 1.9vw, 3rem);
+      font-size: clamp(.9375rem, 1vw, 1.375rem);
+      letter-spacing: .026em;
+    }
+
+    @media (min-width: 47.01rem) {
+      .site-header > * { position: relative; bottom: min(.2vw, 5px); }
+    }
+
+    .menu a {
+      position: relative;
+      display: block;
+      padding-block: .75em;
+      background: linear-gradient(var(--red), var(--red)) left center / 0% 100% no-repeat;
+      background-color: var(--white);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-size var(--sweep);
+    }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 .36em;
+      height: 2px;
+      background-color: var(--red);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform var(--sweep);
+    }
+
+    .menu a:is(:hover, :focus-visible) {
+      background-size: 100% 100%;
+    }
+
+    .menu a:is(:hover, :focus-visible)::after {
+      transform: scaleX(1);
+    }
+
+    .site-header a:focus-visible {
+      outline: 1px solid var(--white);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 47rem) {
+      .site-header::before {
+        background: linear-gradient(to bottom, transparent 32%, #000 65%),
+                    linear-gradient(to right, #d20b19, #c41120 calc(50% + 5.5rem), #000);
+      }
+      .site-header {
+        flex-direction: column;
+        padding: 1.125rem 4% .5rem;
+        gap: .5rem;
+      }
+
+      .menu {
+        width: min(100%, 31rem);
+        justify-content: space-between;
+        gap: .5rem;
+        flex-wrap: wrap;
+        font-size: clamp(.6875rem, 3.55vw, .9375rem);
+      }
+
+      .menu a { padding-block: max(.75em, 1.375rem - .6em); }
+      .menu a::after { top: calc(50% + 1em); bottom: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .menu a, .menu a::after { transition: none; }
+    }
+
+    @media (forced-colors: active) {
+      .menu a { color: LinkText; }
+      .menu a::after { background-color: LinkText; }
+    }
+    @media (max-height: 510px) {
+      .site-header { min-height: 3rem; padding-block: 0; gap: 0; }
+      .site-header > * { bottom: 0; }
+    }
+    @media (max-height: 510px) and (min-width: 580px) {
+      .site-header { flex-direction: row; }
+      .menu { width: auto; gap: 2.4vw; font-size: clamp(.68rem, 1.9vw, .94rem); }
+    }
+  </style>
+<!-- end shared header styles -->
+</head>
+<body>
+<canvas class="city-motion" aria-hidden="true"></canvas>
+<header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="LePORTFOLIO トップ"><span>Le</span>PORTFOLIO<span>.</span></a>
+    <nav class="menu" aria-label="メインメニュー" lang="en">
+      <a href="skill.html">SKILL</a>
+      <a href="blog.html">BLOG</a>
+      <a href="certification.html">CERTIFICATION</a>
+      <a href="experience.html">EXPERIENCE</a>
+    </nav>
+  </header>
+<main>
+  <h1>SKILL</h1>
+  <p>作品に使用した技術や言語などを記載しています。<br>カードパックを開くと、技術の詳細や作品での使い道を確認できます。</p>
+  <div class="skill-packs-view">
+  <div class="packs" aria-label="カードパック">
+    <button class="pack" type="button" data-pack="Infrastructure"><span>Infrastructure</span></button>
+    <button class="pack" type="button" data-pack="Backend"><span>Backend</span></button>
+    <button class="pack" type="button" data-pack="other"><span>Other</span></button>
+  </div>
+  <section id="opened-pack" aria-label="開封したカード" hidden>
+  <div class="deck" aria-label="技術カード一覧"></div>
+  <p class="card-hint">正面のカードをクリックまたはタップすると、詳細を確認できます。</p>
+  <div class="deck-controls" role="group" aria-label="カードを移動">
+    <button type="button" aria-label="前のカード"></button>
+    <button type="button" aria-label="次のカード"></button>
+  </div>
+  <button class="pack-return" type="button">パック選択に戻る</button>
+  </section>
+  </div>
+</main>
+<script>
+const deck = document.querySelector('.deck');
+const devicon = name => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-original.svg`;
+const cards = [
+  ['Infrastructure', 'Ubuntu Server', '', devicon('ubuntu'), 'サーバー運用向けのLinuxディストリビューション。'],
+  ['Infrastructure', 'Kali Linux', '', devicon('kalilinux'), 'セキュリティ学習や検証向けのLinuxディストリビューション。'],
+  ['Infrastructure', 'Nginx', 'nginx-original colored', '', 'Webサーバーやリバースプロキシとして使われるソフトウェア。'],
+  ['Infrastructure', 'Apache', '', devicon('apache'), 'Webページやアプリケーションを配信するWebサーバー。'],
+  ['Infrastructure', 'Cloudflare', '', devicon('cloudflare'), 'DNS、CDN、Webサイトの保護などを提供するサービス。'],
+  ['Backend', 'PHP', '', devicon('php'), 'Webアプリのサーバー側の処理に使われる言語。'],
+  ['Backend', 'SQL', '', '', 'データベースの検索や更新に使われる言語。'],
+  ['Game Engine', 'Unreal Engine', 'unrealengine-original', '', 'KosenNITEの制作に使用したゲームエンジン。'],
+  ['AI Support', 'Codex', 'codex-plain colored', '', 'コードの作成や修正を支援するAIツール。']
+];
+const projectUses = {
+  'Ubuntu Server': 'Voice惑星。Linuxサーバーの構築・運用管理。',
+  'Kali Linux': 'サーバーやWebサイトの脆弱性診断・セキュリティ検証に使用。',
+  'Nginx': 'Voice惑星。リバースプロキシ・アクセス制御・WAF。',
+  'Apache': 'Voice惑星。Nginxとの連携・Webコンテンツの配信・PHPの実行。',
+  'Cloudflare': '通信保護・外部公開・クラウドストレージ連携。Voice惑星ではCloudflare Tunnelで外部公開。',
+  'PHP': 'Voice惑星。匿名アカウントやチャットなど、Webアプリのサーバー側処理に使用。',
+  'SQL': 'Voice惑星。SQLiteでアプリのデータを管理。',
+  'Unreal Engine': 'KosenNITE。三人称視点のゲーム制作に使用。',
+  'Codex': '主にフロントエンド開発全般に使用。ページのレイアウト、UI、アニメーションの実装や調整に活用。'
+};
+deck.innerHTML = cards.map(([category, title, icon, image, summary]) => `
+  <button type="button" class="card" aria-label="${title}のカードを裏返す" aria-pressed="false">
+    <span class="card-turn">
+    <span class="card-face card-front">
+    <span class="category">${category}</span>
+    <span class="emblem" aria-hidden="true">${image ? `<img src="${image}" alt="">` : icon ? `<i class="devicon-${icon}"></i>` : '<svg width="76" height="76" viewBox="0 0 24 24" fill="#e52222"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 8a8 3 0 0 0 16 0v4a8 3 0 0 1-16 0ZM4 15a8 3 0 0 0 16 0v4a8 3 0 0 1-16 0Z"/></svg>'}</span>
+    </span>
+    <span class="card-face card-back" hidden aria-hidden="true"><strong>${title}</strong><span><b>概要</b>${summary}</span><span><b>作品・用途</b>${projectUses[title]}</span><span class="card-wordmark" aria-hidden="true"><span>Le</span>PORTFOLIO<span>.</span></span></span>
+    </span>
+  </button>`).join('');
+deck.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = card.getBoundingClientRect();
+    const x = Math.max(-.5, Math.min(.5, (event.clientX - bounds.left) / bounds.width - .5));
+    const y = Math.max(-.5, Math.min(.5, (event.clientY - bounds.top) / bounds.height - .5));
+    card.style.setProperty('--tilt-x', `${-y * 12}deg`);
+    card.style.setProperty('--tilt-y', `${x * 12}deg`);
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.removeProperty('--tilt-x');
+    card.style.removeProperty('--tilt-y');
+  });
+  card.addEventListener('click', () => {
+    setFlipped(card, card.getAttribute('aria-pressed') === 'false');
+  });
+});
+function setFlipped(card, flipped) {
+    card.setAttribute('aria-pressed', String(flipped));
+    const front = card.querySelector('.card-front');
+    const back = card.querySelector('.card-back');
+    front.hidden = flipped;
+    front.setAttribute('aria-hidden', String(flipped));
+    back.hidden = !flipped;
+    back.setAttribute('aria-hidden', String(!flipped));
+}
+const [previous, next] = document.querySelectorAll('.deck-controls button');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const allSlots = [...deck.children].map(card => {
+  const slot = document.createElement('div');
+  slot.className = 'card-slot';
+  card.before(slot);
+  slot.append(card);
+  return slot;
+});
+let slots = [];
+const packs = document.querySelector('.packs');
+const openedPack = document.querySelector('#opened-pack');
+new ResizeObserver(([entry]) => {
+  openedPack.closest('main').style.setProperty('--skill-header-height', `${entry.target.getBoundingClientRect().height}px`);
+}).observe(document.querySelector('.site-header'));
+let lastPack;
+packs.addEventListener('click', event => {
+  const pack = event.target.closest('.pack');
+  if (!pack || packs.querySelector('[data-opening]')) return;
+  lastPack = pack;
+  const includesCard = ([category]) => pack.dataset.pack === 'other'
+    ? !['Infrastructure', 'Backend'].includes(category)
+    : category === pack.dataset.pack;
+  const open = () => {
+    pack.querySelectorAll('.pack-scrap, .pack-pulled-card').forEach(piece => piece.remove());
+    pack.removeAttribute('data-opening');
+    slots = allSlots.filter((slot, index) => {
+      const included = includesCard(cards[index]);
+      slot.hidden = !included;
+      return included;
+    });
+    target = position = 0;
+    packs.hidden = true;
+    openedPack.hidden = false;
+    window.scrollTo({top: 0, behavior: 'instant'});
+    render();
+    slots[0].firstElementChild.focus({preventScroll: true});
+  };
+  if (reduceMotion.matches) open();
+  else {
+    for (let index = 0; index < 8; index++) {
+      const cardBack = document.createElement('span');
+      const spread = index - 3.5;
+      cardBack.className = 'pack-pulled-card';
+      cardBack.setAttribute('aria-hidden', 'true');
+      cardBack.style.setProperty('--delay', `${310 + index * 32}ms`);
+      cardBack.style.setProperty('--card-x', `${spread * 47}%`);
+      cardBack.style.setProperty('--card-y', `${-88 + Math.abs(spread) * 14}%`);
+      cardBack.style.setProperty('--card-spin', `${spread * 19}deg`);
+      pack.append(cardBack);
+    }
+    for (let index = 0; index < 14; index++) {
+      const scrap = document.createElement('span');
+      const spread = index / 13;
+      scrap.className = 'pack-scrap';
+      scrap.setAttribute('aria-hidden', 'true');
+      scrap.style.setProperty('--start', `${8 + spread * 84}%`);
+      scrap.style.setProperty('--size', `${5 + index % 4 * 3}px`);
+      scrap.style.setProperty('--dx', `${(spread - .5) * 270}px`);
+      scrap.style.setProperty('--dy', `${index % 3 === 0 ? 58 : -42 - index % 5 * 18}px`);
+      scrap.style.setProperty('--spin', `${(spread - .5) * 640}deg`);
+      pack.append(scrap);
+    }
+    pack.setAttribute('data-opening', '');
+    setTimeout(open, 1250);
+  }
+});
+document.querySelector('.pack-return').onclick = () => {
+  cancelAnimationFrame(frame);
+  allSlots.forEach(slot => setFlipped(slot.firstElementChild, false));
+  openedPack.hidden = true;
+  packs.hidden = false;
+  lastPack.focus();
+};
+let target = 0;
+let position = 0;
+let frame;
+function render() {
+  if (!slots.length || openedPack.hidden) return;
+  const radius = Math.min(deck.clientWidth * .44, 420);
+  const center = target;
+  previous.disabled = target === 0;
+  next.disabled = target === slots.length - 1;
+  slots.forEach((slot, index) => {
+    slot.firstElementChild.disabled = index !== center || position !== target;
+    const offset = index - position;
+    const angle = offset * 2 * Math.PI / Math.max(5, slots.length);
+    const depth = Math.cos(angle);
+    const distance = Math.abs(offset);
+    const edgeFade = Math.max(0, Math.min(1, (1.5 - distance) * 2));
+    slot.style.transform = `translateX(-50%) translate3d(${Math.sin(angle) * radius}px, ${(1 - depth) * 19}px, ${(depth - 1) * radius}px) rotateY(${Math.sin(angle) * 42}deg)`;
+    slot.style.zIndex = String(Math.round((depth + 1) * 100));
+    slot.style.opacity = String(edgeFade * Math.max(0, (depth + .2) / 1.2));
+    const behind = distance >= 1.5;
+    slot.style.visibility = behind ? 'hidden' : 'visible';
+    slot.inert = behind;
+  });
+}
+function move(direction) {
+  const destination = Math.max(0, Math.min(slots.length - 1, target + direction));
+  if (destination === target) return;
+  deck.querySelectorAll('.card[aria-pressed="true"]').forEach(card => setFlipped(card, false));
+  target = destination;
+  cancelAnimationFrame(frame);
+  if (reduceMotion.matches) {
+    position = target;
+    render();
+    return;
+  }
+  const from = position;
+  const started = performance.now();
+  function slide(now) {
+    const progress = Math.min((now - started) / 500, 1);
+    position = from + (target - from) * (1 - (1 - progress) ** 3);
+    render();
+    if (progress < 1) frame = requestAnimationFrame(slide);
+  }
+  frame = requestAnimationFrame(slide);
+}
+previous.onclick = () => move(-1);
+next.onclick = () => move(1);
+new ResizeObserver(render).observe(deck);
+render();
+</script>
+<script src="night-city-flight.js" defer></script>
+</body>
+</html>
